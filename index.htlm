@@ -1,593 +1,2359 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.I.C.S.S. / SaludSolidaria | Compra, Donativos, Simulación y Tope (MVC)</title>
-  <style>
-    :root {
-      --primary: #0b6e99;
-      --primary-dark: #085171;
-      --success: #1b8a5a;
-      --success-dark: #136742;
-      --purple: #6d28d9;
-      --warning: #d97706;
-      --danger: #dc2626;
-      --bg: #f3f6f9;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-    }
-
-    .ion-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-    }
-
-    .ion-header.success-header { background: var(--success); }
-    .ion-header.sim-header { background: var(--purple); }
-
-    .ion-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 16px;
-      gap: 8px;
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .ion-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .sub-pill {
-      font-size: 0.74rem;
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .search-bar-wrap, .chips-row {
-      background: #fff;
-      padding: 8px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .search-inner, .chips-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      background: #f9fafb;
-      font-size: 0.92rem;
-    }
-
-    .chip {
-      border: none;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: #e5e7eb;
-      color: #374151;
-      white-space: nowrap;
-    }
-
-    .chip.active-primary { background: var(--primary); color: #fff; }
-    .chip.active-success { background: var(--success); color: #fff; }
-    .chip.active-purple { background: var(--purple); color: #fff; }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-    }
-
-    .donor-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      font-size: 0.83rem;
-      color: #14532d;
-    }
-
-    .info-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 0.86rem;
-      color: #1e3a8a;
-      line-height: 1.45;
-    }
-
-    .card-header-flex {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .subtitle { font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
-    .card-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 8px; }
-    .desc { margin: 0 0 10px; font-size: 0.9rem; color: #374151; line-height: 1.4; }
-
-    .meta-line {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .kpi-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .kpi-num { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-    .kpi-num.green { color: var(--success); }
-    .kpi-num.purple { color: var(--purple); }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-weight: 600; }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .badge-success { background: var(--success); }
-    .badge-primary { background: var(--primary); }
-    .badge-purple { background: var(--purple); }
-    .badge-warning { background: var(--warning); }
-    .badge-danger { background: var(--danger); }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
-    .btn-outline-primary { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
-    .btn-outline-success { background: transparent; color: var(--success); border: 1.5px solid var(--success); }
-    .btn-outline-muted { background: transparent; color: #4b5563; border: 1px solid #d1d5db; }
-    .btn-light-ghost { background: rgba(255, 255, 255, 0.18); color: #fff; padding: 7px 10px; font-size: 0.78rem; }
-    .btn-block { width: 100%; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
-
-    .actions-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-    }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: #374151; margin-bottom: 4px; }
-    .form-control {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
-      background: #fff;
-    }
-
-    .cart-item, .list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cart-item:last-child, .list-row:last-child { border-bottom: none; }
-    .qty-box { display: flex; align-items: center; gap: 6px; }
-
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.93rem; }
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 1.12rem;
-      font-weight: 800;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
-      margin-top: 8px;
-    }
-
-    .progress-bar-wrap {
-      width: 100%;
-      height: 10px;
-      background: #e5e7eb;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      background: var(--success);
-      transition: width 0.25s ease;
-    }
-
-    .progress-bar-fill.warn { background: var(--warning); }
-    .progress-bar-fill.over { background: var(--danger); }
-
-    canvas {
-      width: 100%;
-      max-width: 100%;
-      height: 240px;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: block;
-    }
-
-    .ion-tab-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 66px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      z-index: 40;
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
-    }
-
-    .ion-tab-btn {
-      background: none;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      position: relative;
-      padding: 4px 2px;
-    }
-
-    .ion-tab-btn.active { color: var(--primary); }
-    .ion-tab-btn.active-sim { color: var(--purple); }
-
-    .tab-badge {
-      position: absolute;
-      top: 5px;
-      right: calc(50% - 18px);
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 1px 5px;
-      border-radius: 999px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.48);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 60;
-    }
-
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: #fff;
-      border-radius: var(--radius);
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-    }
-
-    .toast {
-      position: fixed;
-      top: 74px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #111827;
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      z-index: 80;
-      display: none;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-      max-width: 92vw;
-      text-align: center;
-    }
-
-    .toast.show { display: block; }
-    .toast.success { background: var(--success-dark); }
-    .toast.warning { background: var(--warning); }
-    .toast.danger { background: var(--danger); }
-
-    .text-danger { color: var(--danger); font-weight: 700; }
-    .text-warning { color: var(--warning); font-weight: 700; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>S.I.C.S.S. / S.I.M.V.I.S. | Red Nacional Solidaria</title>
+    <!-- Tailwind CSS para diseño moderno y adaptable a móviles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js para gráficas interactivas de Torta, Dona y Barras -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- Fuente Inter para legibilidad limpia -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8fafc;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
-  <div id="toast" class="toast"></div>
-  <div id="app"></div>
+<body class="text-slate-800 antialiased pb-24 md:pb-12">
 
-  <!-- Modal Ficha del Proyecto (Nombre, Alcance, Público Objetivo, MVC y Normas ISO) -->
-  <div id="modal-proyecto" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="card-header-flex" style="margin-bottom: 10px;">
-        <h3 style="margin: 0;">Ficha Técnica del Proyecto</h3>
-        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalProyecto()">Cerrar</button>
-      </div>
+    <!-- NOTIFICACIONES TOAST -->
+    <div id="toast-container" class="fixed top-4 right-4 left-4 md:left-auto md:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-      <div class="info-box">
-        <div><strong>Nombre del proyecto:</strong> S.I.C.S.S. — Sistema Integrado de Comercialización, Donativos y Trazabilidad de Insumos de Salud (<em>SaludSolidaria</em>).</div>
-        <div style="margin-top:4px;"><strong>Arquitectura y estándares:</strong> Patrón MVC (Modelo-Vista-Controlador), estilo híbrido Ionic, alineado con ISO 42010, ISO 27001, ISO 25010 y ISO 12207.</div>
-      </div>
+    <!-- BARRA DE NAVEGACIÓN SUPERIOR (SIN SATURAR CON EL APARTADO EXTRA) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-2xs">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+            <!-- Logo e Identidad -->
+            <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="switchTab('catalogo')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white shadow-md shadow-emerald-200">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-slate-900 leading-none">S.I.C.S.S.</h1>
+                        <span class="hidden sm:inline-block text-[10px] font-bold bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded">VENEZUELA</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium">Red Nacional de Salud y Ayuda Solidaria</p>
+                </div>
+            </div>
 
-      <h4 style="margin: 10px 0 6px;">Alcance del Sistema</h4>
-      <ul style="margin: 0 0 12px; padding-left: 18px; font-size: 0.88rem; line-height: 1.45;">
-        <li>Gestión de catálogo de insumos de salud (venta y donativos) con control de lote, stock y bloqueo automático de productos vencidos.</li>
-        <li>Carrito y checkout con aportes solidarios, validación de método de pago (tarjeta/PayPal), simulación de error de pago y comprobantes.</li>
-        <li>Contacto directo del donante (cédula, teléfono y contacto adicional) y registro de solicitudes de donativos.</li>
-        <li>Ingreso y registro de usuarios con clave, rol y tope máximo de gasto/aporte.</li>
-        <li>Módulo independiente de simulación de compras/donativos con gráfica en tiempo real y métricas.</li>
-        <li><strong>Fuera del alcance:</strong> Citas médicas, recetas o diagnósticos clínicos y cobros bancarios reales en producción.</li>
-      </ul>
+            <!-- Navegación Desktop -->
+            <nav class="hidden lg:flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                <button onclick="switchTab('catalogo')" id="nav-desk-catalogo" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-700 shadow-2xs">
+                    Catálogo Salud
+                </button>
+                <button onclick="switchTab('donaciones_varias')" id="nav-desk-donaciones_varias" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Ropa y Comida
+                </button>
+                <button onclick="switchTab('simulador')" id="nav-desk-simulador" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Simulador
+                </button>
+                <button onclick="switchTab('graficas')" id="nav-desk-graficas" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Torta y Gráficas
+                </button>
+                <button onclick="switchTab('nosotros')" id="nav-desk-nosotros" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Nosotros
+                </button>
+                <button onclick="switchTab('publicaciones')" id="nav-desk-publicaciones" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Mi Stock
+                </button>
+                <button onclick="switchTab('solicitudes')" id="nav-desk-solicitudes" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all">
+                    Historial
+                </button>
+            </nav>
 
-      <h4 style="margin: 10px 0 6px;">A Quién Va Dirigido</h4>
-      <ul style="margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.45;">
-        <li><strong>Compradores y ciudadanos:</strong> Adquieren insumos de salud y aportan al fondo solidario respetando su tope.</li>
-        <li><strong>Donantes y aliados de salud:</strong> Publican insumos y comparten su contacto para coordinar entregas.</li>
-        <li><strong>Solicitantes y centros comunitarios:</strong> Solicitan insumos donados y contactan directamente al donante.</li>
-        <li><strong>Administradores / moderadores:</strong> Supervisan inventario, comprobantes y reglas del sistema.</li>
-      </ul>
+            <!-- Acciones de Usuario -->
+            <div class="flex items-center gap-2">
+                <button onclick="openPublishModal()" class="hidden sm:flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl shadow-2xs transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Publicar</span>
+                </button>
+
+                <div id="header-user-area"></div>
+            </div>
+        </div>
+
+        <!-- Sub-barra para tablet/móvil -->
+        <div class="flex lg:hidden border-t border-slate-100 bg-slate-50 px-3 py-1.5 gap-1.5 overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('catalogo')" id="nav-sub-catalogo" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-2xs whitespace-nowrap">Catálogo</button>
+            <button onclick="switchTab('donaciones_varias')" id="nav-sub-donaciones_varias" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Ropa y Comida</button>
+            <button onclick="switchTab('simulador')" id="nav-sub-simulador" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Simulador</button>
+            <button onclick="switchTab('graficas')" id="nav-sub-graficas" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Torta y Gráficas</button>
+            <button onclick="switchTab('nosotros')" id="nav-sub-nosotros" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Nosotros</button>
+            <button onclick="switchTab('publicaciones')" id="nav-sub-publicaciones" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Mi Stock</button>
+            <button onclick="switchTab('solicitudes')" id="nav-sub-solicitudes" class="sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap">Historial</button>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="max-w-7xl mx-auto px-4 pt-5">
+
+        <!-- BARRA DE INDICADORES NACIONALES Y TOPE DE PRESUPUESTO -->
+        <section class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3.5 mb-6">
+            <div onclick="switchTab('catalogo')" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between cursor-pointer hover:border-blue-300 transition-all">
+                <div>
+                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Insumos Salud</p>
+                    <p id="stat-total" class="text-xl font-extrabold text-slate-800 mt-0.5">0</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Donativos Salud</p>
+                    <p id="stat-donativos" class="text-xl font-extrabold text-emerald-700 mt-0.5">0</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path></svg>
+                </div>
+            </div>
+
+            <!-- Acceso directo al apartado extra de Recaudación de Fondos -->
+            <div onclick="switchTab('fondos')" class="bg-white p-3.5 rounded-2xl border border-rose-200/90 shadow-2xs flex items-center justify-between cursor-pointer hover:border-rose-400 hover:bg-rose-50/30 transition-all">
+                <div>
+                    <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Apartado Fondos</p>
+                    <p id="stat-fondos" class="text-xl font-extrabold text-rose-700 mt-0.5">$0</p>
+                    <p class="text-[10px] font-semibold text-rose-500">Abrir espacio →</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+            </div>
+
+            <div onclick="switchTab('donaciones_varias')" class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs flex items-center justify-between cursor-pointer hover:border-amber-300 transition-all">
+                <div>
+                    <p class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Ropa, Agua y Más</p>
+                    <p id="stat-varios" class="text-xl font-extrabold text-amber-700 mt-0.5">0</p>
+                </div>
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+            </div>
+
+            <div onclick="openAuthModal()" class="col-span-2 lg:col-span-1 bg-gradient-to-r from-slate-800 to-slate-900 text-white p-3.5 rounded-2xl shadow-2xs cursor-pointer hover:from-slate-700 hover:to-slate-800 transition-all flex items-center justify-between">
+                <div>
+                    <p class="text-[10px] font-bold text-emerald-300 uppercase tracking-wider">Mi Tope Disponible</p>
+                    <p id="stat-tope" class="text-lg font-extrabold mt-0.5">$150.00</p>
+                    <p id="stat-gasto-sub" class="text-[10px] text-slate-300">Consumido: $0.00</p>
+                </div>
+                <span class="text-[10px] bg-white/10 px-2 py-1 rounded-lg font-semibold">Ajustar</span>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 1: CATÁLOGO NACIONAL UNIFICADO (MEDICAMENTOS Y SALUD)       -->
+        <!-- ================================================================= -->
+        <section id="view-catalogo" class="animate-fade-in">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs mb-6 space-y-3">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+                    <div class="relative md:col-span-6">
+                        <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar medicamento, lote, principio activo o farmacia..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <select id="filter-state" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="Todos">🇻🇪 Todo el País (Estados)</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <select id="filter-category" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                            <option value="Todas">Todas las categorías</option>
+                            <option value="Analgésicos">Analgésicos / Fiebre</option>
+                            <option value="Antibióticos">Antibióticos</option>
+                            <option value="Crónicos">Tratamiento Crónico</option>
+                            <option value="Pediátricos">Pediátricos</option>
+                            <option value="Insumos Médicos">Insumos y Material Médico</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        <button onclick="setModalityFilter('Todos')" data-mod="Todos" class="mod-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-white whitespace-nowrap transition-all">
+                            Todos
+                        </button>
+                        <button onclick="setModalityFilter('Donativo')" data-mod="Donativo" class="mod-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 whitespace-nowrap transition-all">
+                            🎁 Solo Donativos
+                        </button>
+                        <button onclick="setModalityFilter('Venta Solidaria')" data-mod="Venta Solidaria" class="mod-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 whitespace-nowrap transition-all">
+                            🤝 Venta Solidaria
+                        </button>
+                        <button onclick="setModalityFilter('Empresas')" data-mod="Empresas" class="mod-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 whitespace-nowrap transition-all">
+                            🏥 Stock Empresas / Clínicas
+                        </button>
+                    </div>
+                    <button onclick="switchTab('simulador')" class="text-xs font-bold text-blue-600 hover:text-blue-800 flex items-center gap-1">
+                        <span>Abrir Simulador de Compra</span>
+                        <span>→</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <div id="catalog-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-base font-semibold text-slate-800">No encontramos insumos vigentes con ese filtro</h3>
+                <p class="text-sm text-slate-500 mt-1">Prueba seleccionar "Todo el País" o cambia la categoría.</p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: DONACIONES VARIAS (ROPA, ALIMENTOS, AGUA Y OTROS INSUMOS) -->
+        <!-- ================================================================= -->
+        <section id="view-donaciones_varias" class="hidden animate-fade-in space-y-6">
+            <div>
+                <h2 class="text-xl font-extrabold text-slate-900">Donaciones de Ropa, Alimentos, Agua y Otros Insumos</h2>
+                <p class="text-sm text-slate-500">Registra y publica ayudas solidarias para familias y comunidades.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs h-fit">
+                    <h3 class="font-bold text-base text-slate-900 mb-1">Registrar Nueva Donación</h3>
+                    <p class="text-xs text-slate-500 mb-4">Publica ropa, comida/alimentos, agua potable u otros insumos.</p>
+
+                    <form id="form-donacion-varia" onsubmit="handlePublishVaria(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nombre o Cédula del Donante *</label>
+                            <input type="text" id="varia-donor-name" required placeholder="Ej: Wilmer Rivas / V-25123456" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tipo de Ayuda *</label>
+                                <select id="varia-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
+                                    <option value="Ropa y Calzado">👕 Ropa y Calzado</option>
+                                    <option value="Alimentos / Comida">🥫 Alimentos / Comida</option>
+                                    <option value="Agua Potable">💧 Agua Potable</option>
+                                    <option value="Otros Insumos">📦 Otros Insumos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Estado / Región *</label>
+                                <select id="varia-state" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Cantidad / Bultos *</label>
+                                <input type="number" id="varia-qty" min="1" value="1" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Condición</label>
+                                <select id="varia-condition" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                                    <option value="Buen estado">Buen estado</option>
+                                    <option value="Nuevo / Sellado">Nuevo / Sellado</option>
+                                    <option value="Revisado y limpio">Revisado y limpio</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Descripción de lo que Donas *</label>
+                            <textarea id="varia-desc" rows="2" required placeholder="Ej: 10 camisas y pantalones talla M/L, 5kg de arroz y harina, o botellones de agua..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp de Contacto *</label>
+                            <input type="tel" id="varia-phone" required placeholder="04141234567" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Foto del Insumo (Opcional)</label>
+                            <input type="file" id="varia-photo-input" accept="image/*" capture="environment" onchange="processVariaPhoto(this)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                            <img id="varia-preview" src="" alt="Vista previa" class="hidden w-full h-36 object-cover rounded-xl mt-2 border border-slate-200">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition-all">
+                            Publicar Donación Solidaria
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        <button onclick="setVariaFilter('Todos')" data-varia="Todos" class="varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-white whitespace-nowrap">Todos</button>
+                        <button onclick="setVariaFilter('Ropa y Calzado')" data-varia="Ropa y Calzado" class="varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 whitespace-nowrap">👕 Ropa</button>
+                        <button onclick="setVariaFilter('Alimentos / Comida')" data-varia="Alimentos / Comida" class="varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 whitespace-nowrap">🥫 Comida</button>
+                        <button onclick="setVariaFilter('Agua Potable')" data-varia="Agua Potable" class="varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 whitespace-nowrap">💧 Agua</button>
+                        <button onclick="setVariaFilter('Otros Insumos')" data-varia="Otros Insumos" class="varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-purple-50 text-purple-800 border border-purple-200 whitespace-nowrap">📦 Otros</button>
+                    </div>
+
+                    <div id="varias-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: APARTADO EXTRA PROPIO DE RECAUDACIÓN Y DONATIVOS DIRECTOS -->
+        <!-- (NO SALE EN EL MENÚ PRINCIPAL; ABAJO REFLEJA DONATIVOS EN VIVO)    -->
+        <!-- ================================================================= -->
+        <section id="view-fondos" class="hidden animate-fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-rose-50/70 border border-rose-200/80 p-4 rounded-2xl">
+                <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-rose-600 text-white px-2.5 py-0.5 rounded-full">Apartado Extra Solidario</span>
+                    <h2 class="text-xl font-extrabold text-slate-900 mt-1">Publicar Necesidad de Fondos y Recibir Donativos</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Publica tu caso (ej. <em>"Necesito ayudar a mi mamá"</em>, juguete para un niño, etc.) y abajo se reflejarán los donativos recibidos en tiempo real.</p>
+                </div>
+                <button onclick="switchTab('catalogo')" class="px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold rounded-xl shrink-0">
+                    ← Volver al Catálogo
+                </button>
+            </div>
+
+            <!-- BLOQUE SUPERIOR: PUBLICAR CAMPAÑA / NECESIDAD -->
+            <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs">
+                <h3 class="font-bold text-base text-slate-900 mb-1">1. Publicar Nueva Solicitud de Fondos</h3>
+                <p class="text-xs text-slate-500 mb-4">Completa los datos para que quienes estén dentro del sistema puedan donarte directamente.</p>
+
+                <form id="form-fondo" onsubmit="handleCreateFundCampaign(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">¿Qué necesitas recaudar? *</label>
+                        <input type="text" id="fondo-title" required placeholder="Ej: Necesito ayudar a mi mamá con medicinas / Juguete para un niño" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Motivo *</label>
+                        <select id="fondo-category" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
+                            <option value="Salud Familiar">🩺 Salud Familiar (Mamá / Familiar)</option>
+                            <option value="Niñez y Juguetes">🧸 Niñez y Juguetes</option>
+                            <option value="Emergencia / Hogar">🏠 Emergencia / Hogar</option>
+                            <option value="Alimentos / Apoyo">🍲 Alimentos / Apoyo</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Meta Estimada (USD $) *</label>
+                        <input type="number" id="fondo-goal" min="1" step="0.5" value="60" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-rose-700">
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tu Nombre o Cédula *</label>
+                        <input type="text" id="fondo-owner" required placeholder="Ej: Wilmer Rivas / V-25123456" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Estado / Región *</label>
+                        <select id="fondo-state" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    </div>
+
+                    <div class="md:col-span-4">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp o Teléfono *</label>
+                        <input type="tel" id="fondo-phone" required placeholder="04141234567" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Datos de Pago Móvil / Cuenta / Referencia (Opcional)</label>
+                        <input type="text" id="fondo-payment-info" placeholder="Ej: Pago Móvil Banesco 0414-0000000 V-00000000" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Detalle de la Situación *</label>
+                        <input type="text" id="fondo-desc" required placeholder="Explica brevemente qué ocurre y para qué se usará el apoyo..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="md:col-span-12 pt-1">
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow-md transition-all">
+                            + Publicar Campaña y Habilitar Donativos
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- BLOQUE INFERIOR: AQUÍ ABAJO SE REFLEJAN LAS CAMPAÑAS Y LOS DONATIVOS RECIBIDOS -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-900">2. Campañas Activas y Donativos Reflejados</h3>
+                        <p class="text-xs text-slate-500">Cada donativo hecho dentro del sistema suma aquí abajo al instante.</p>
+                    </div>
+                    <span id="fondos-count-badge" class="text-xs font-bold bg-rose-100 text-rose-800 px-3 py-1 rounded-full">0 campañas</span>
+                </div>
+
+                <div id="fondos-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: SIMULADOR INTERACTIVO DE COMPRAS, PRECIOS Y DONATIVOS    -->
+        <!-- ================================================================= -->
+        <section id="view-simulador" class="hidden animate-fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Simulador Interactivo de Compras y Precios</h2>
+                    <p class="text-sm text-slate-500">Cada cambio en la simulación actualiza la torta al instante. Revisa la torta en vivo aquí o en la pestaña de Gráficas.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="switchTab('graficas')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 transition-all">
+                        Ver Apartado de Torta →
+                    </button>
+                    <button onclick="resetSimulator()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-700 transition-all">
+                        Limpiar Simulador
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+                        <h3 class="font-bold text-sm text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                            1. Parámetros de Simulación y Subsidio
+                        </h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-slate-600">Subsidio / Descuento Solidario:</span>
+                                    <span id="sim-discount-label" class="text-emerald-700 font-bold">15%</span>
+                                </div>
+                                <input type="range" id="sim-discount-range" min="0" max="100" step="5" value="15" oninput="recalculateSimulator()" class="w-full accent-emerald-600 cursor-pointer">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold mb-1">
+                                    <span class="text-slate-600">Margen Comercial Tradicional:</span>
+                                    <span id="sim-market-label" class="text-blue-700 font-bold">+40%</span>
+                                </div>
+                                <input type="range" id="sim-market-range" min="10" max="100" step="5" value="40" oninput="recalculateSimulator()" class="w-full accent-blue-600 cursor-pointer">
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">2. Agregar Insumo del Catálogo al Carrito Simulado</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <select id="sim-item-select" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></select>
+                                <input type="number" id="sim-item-qty" min="1" max="50" value="1" oninput="recalculateSimulator()" class="w-full sm:w-20 px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-center font-bold">
+                                <button onclick="addItemToSimulator()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shrink-0">
+                                    + Añadir
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/70">
+                            <p class="text-[11px] font-bold text-slate-600 mb-2">O simular un producto personalizado (Escenario hipotético):</p>
+                            <div class="grid grid-cols-12 gap-2">
+                                <input type="text" id="sim-custom-name" placeholder="Nombre producto..." class="col-span-6 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs">
+                                <input type="number" id="sim-custom-price" step="0.5" min="0" placeholder="Precio $" class="col-span-3 px-2.5 py-2 bg-white border border-slate-200 rounded-lg text-xs">
+                                <button onclick="addCustomToSimulator()" class="col-span-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg">Simular</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs">
+                        <h3 class="font-bold text-sm text-slate-800 mb-3">Detalle de Cesta Simulada</h3>
+                        <div id="sim-cart-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                            <h3 class="font-extrabold text-base text-slate-900">Resultado de Simulación</h3>
+                            <span id="sim-status-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">DENTRO DEL TOPE</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-sm">
+                            <div class="flex justify-between text-slate-500">
+                                <span>Valor Referencial Mercado (Ref.):</span>
+                                <span id="sim-market-total" class="line-through font-medium">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-slate-700">
+                                <span>Subtotal Base S.I.C.S.S.:</span>
+                                <span id="sim-subtotal" class="font-semibold">$0.00</span>
+                            </div>
+                            <div class="flex justify-between text-emerald-600 font-medium">
+                                <span>Subsidio Solidario Aplicado:</span>
+                                <span id="sim-subsidy-amount">-$0.00</span>
+                            </div>
+                            <div class="pt-2.5 border-t border-slate-200 flex justify-between items-baseline">
+                                <span class="font-bold text-slate-900">Total Neto a Pagar:</span>
+                                <span id="sim-final-total" class="text-2xl font-extrabold text-slate-900">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-xl flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-bold text-emerald-800">Ahorro Social Generado</p>
+                                <p class="text-[11px] text-emerald-700">Impacto directo al presupuesto familiar</p>
+                            </div>
+                            <span id="sim-total-savings" class="text-lg font-extrabold text-emerald-700">$0.00</span>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                            <div class="flex items-center justify-between mb-2">
+                                <p class="text-xs font-bold text-slate-800">Torta en Vivo de esta Simulación</p>
+                                <button onclick="switchTab('graficas')" class="text-[11px] font-bold text-emerald-700 hover:underline">Ampliar</button>
+                            </div>
+                            <div class="h-40 w-full flex items-center justify-center">
+                                <canvas id="chart-sim-live-pie"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+                            <div class="flex justify-between text-xs">
+                                <span class="font-semibold text-slate-600">Tope de Presupuesto Usuario:</span>
+                                <span id="sim-user-limit-text" class="font-bold text-slate-800">$0.00 / $150.00</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div id="sim-limit-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            <p id="sim-limit-warning" class="hidden text-[11px] font-semibold text-rose-600">
+                                ⚠️ El monto excede tu tope disponible. Aumenta el subsidio o ajusta tu límite en Perfil.
+                            </p>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Método de Liquidación</label>
+                            <select id="sim-payment-method" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium">
+                                <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia</option>
+                                <option value="Tarjeta Débito / Biopago">Tarjeta Débito / Biopago</option>
+                                <option value="PayPal / Divisas">PayPal / Divisas USD</option>
+                                <option value="Asignación Gratuita (100% Donativo)">Asignación Gratuita (Donativo)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-2.5 pt-1">
+                            <button onclick="executeSimulation(true)" id="btn-exec-real" class="w-full py-3.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-md transition-all">
+                                Simular y Confirmar Compra (Descuenta Stock)
+                            </button>
+                            <button onclick="executeSimulation(false)" class="w-full py-2.5 px-4 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl border border-blue-200 transition-all">
+                                Solo Registrar Simulación en Historial y Torta
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: APARTADO DE TORTA Y GRÁFICAS INTERACTIVAS                -->
+        <!-- ================================================================= -->
+        <section id="view-graficas" class="hidden animate-fade-in space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Apartado de Gráfica de Torta y Analítica</h2>
+                    <p class="text-sm text-slate-500">La gráfica de torta cambia a medida que simulas compras o subsidios, y también puedes editar sus valores manualmente.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="switchTab('simulador')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-2xs transition-all">
+                        Ir al Simulador
+                    </button>
+                    <button onclick="syncChartsWithLiveSystem()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow-2xs transition-all">
+                        ↻ Sincronizar con Inventario Real
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- APARTADO PRINCIPAL: GRÁFICA DE TORTA (PIE) CAMBIANTE CON LA SIMULACIÓN -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <h3 class="font-bold text-base text-slate-900">Apartado de Torta: Simulación vs. Subsidio vs. Ahorro</h3>
+                            <span class="text-[11px] font-semibold bg-purple-50 text-purple-700 px-2.5 py-0.5 rounded-full shrink-0">Cambia al simular</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Se mueve en tiempo real cada vez que cambias el descuento, margen o cantidades en el simulador.</p>
+
+                        <div class="relative h-64 w-full flex items-center justify-center">
+                            <canvas id="chart-pie"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-xs font-bold text-slate-700 mb-2.5">Ajustar valores de la Torta manualmente (USD $):</p>
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div class="bg-blue-50/70 p-2.5 rounded-xl border border-blue-100">
+                                <label class="block text-[10px] font-bold text-blue-800 uppercase">Total Simulado</label>
+                                <input type="number" id="input-pie-simulado" min="0" step="0.01" value="10" oninput="updatePieFromInputs()" class="w-full mt-1 px-2 py-1 bg-white border border-blue-200 rounded-lg text-sm font-bold text-slate-800">
+                            </div>
+                            <div class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-100">
+                                <label class="block text-[10px] font-bold text-emerald-800 uppercase">Subsidio</label>
+                                <input type="number" id="input-pie-subsidio" min="0" step="0.01" value="1.5" oninput="updatePieFromInputs()" class="w-full mt-1 px-2 py-1 bg-white border border-emerald-200 rounded-lg text-sm font-bold text-slate-800">
+                            </div>
+                            <div class="bg-amber-50/70 p-2.5 rounded-xl border border-amber-100">
+                                <label class="block text-[10px] font-bold text-amber-800 uppercase">Ahorro Mercado</label>
+                                <input type="number" id="input-pie-ahorro" min="0" step="0.01" value="5" oninput="updatePieFromInputs()" class="w-full mt-1 px-2 py-1 bg-white border border-amber-200 rounded-lg text-sm font-bold text-slate-800">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GRÁFICA 2: BARRAS MODIFICABLE POR CATEGORÍA -->
+                <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <h3 class="font-bold text-base text-slate-900">Stock e Impacto por Categoría (Barras)</h3>
+                            <span class="text-[11px] font-semibold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">Editable en vivo</span>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-4">Comparativa de unidades disponibles frente a la meta de cobertura.</p>
+
+                        <div class="relative h-64 w-full">
+                            <canvas id="chart-bar"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-xs font-bold text-slate-700 mb-2.5">Ajustar unidades por categoría en la Gráfica de Barras:</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 truncate">Analgésicos</label>
+                                <input type="number" id="bar-cat-0" min="0" value="40" oninput="updateBarFromInputs()" class="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 truncate">Antibióticos</label>
+                                <input type="number" id="bar-cat-1" min="0" value="25" oninput="updateBarFromInputs()" class="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 truncate">Crónicos</label>
+                                <input type="number" id="bar-cat-2" min="0" value="55" oninput="updateBarFromInputs()" class="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 truncate">Pediátricos</label>
+                                <input type="number" id="bar-cat-3" min="0" value="30" oninput="updateBarFromInputs()" class="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 truncate">Insumos</label>
+                                <input type="number" id="bar-cat-4" min="0" value="48" oninput="updateBarFromInputs()" class="w-full mt-1 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 6: NOSOTROS (A QUIÉN VA DIRIGIDA, MISIÓN, VISIÓN Y VERSÍCULO) -->
+        <!-- ================================================================= -->
+        <section id="view-nosotros" class="hidden animate-fade-in space-y-6">
+            <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-6">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Identidad y Propósito</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-2">Sobre S.I.C.S.S. / S.I.M.V.I.S.</h2>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                        Es una red pensada para conectar a personas, familias, comunidades, fundaciones, farmacias y empresas que desean ayudar o comercializar de forma justa con quienes necesitan apoyo real y oportuno.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-base text-slate-900 mb-3">¿A quién va dirigida esta aplicación?</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                            <p class="font-bold text-sm text-slate-800">👨‍👩‍👧‍👦 Familias y Ciudadanos</p>
+                            <p class="text-xs text-slate-600 mt-1">Quienes buscan medicamentos, insumos, ropa, comida, agua o apoyo para recaudar fondos ante una necesidad.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                            <p class="font-bold text-sm text-emerald-900">🎁 Donantes Solidarios</p>
+                            <p class="text-xs text-emerald-800 mt-1">Personas y grupos que quieren entregar sin intermediarios o aportar directamente a campañas de apoyo.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/70">
+                            <p class="font-bold text-sm text-blue-900">🏥 Empresas y Farmacias</p>
+                            <p class="text-xs text-blue-800 mt-1">Comercios y aliados que ofrecen productos a precios solidarios o respaldan jornadas de ayuda.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                            <p class="font-bold text-sm text-amber-900">🤝 Brigadas y Centros</p>
+                            <p class="text-xs text-amber-800 mt-1">Comunidades, ambulatorios y equipos de apoyo que coordinan entregas directas por región.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-extrabold text-base text-emerald-700 mb-2">Misión</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Facilitar la ayuda solidaria, el acceso a insumos básicos, la recaudación de fondos comunitarios y la comercialización transparente en una misma red, cuidando la vigencia y el orden de cada aporte.
+                        </p>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+                        <h3 class="font-extrabold text-base text-blue-700 mb-2">Visión</h3>
+                        <p class="text-sm text-slate-700 leading-relaxed">
+                            Consolidar una red cercana, confiable y de alcance nacional donde la solidaridad ciudadana y el compromiso de las empresas transformen la ayuda cotidiana en bienestar real para cada comunidad.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 rounded-2xl bg-emerald-50 border-l-4 border-emerald-600">
+                    <p class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1">Palabra que nos inspira</p>
+                    <blockquote class="text-base sm:text-lg font-medium italic text-slate-800">
+                        “Sobrellevad los unos las cargas de los otros, y cumplid así la ley de Cristo.”
+                    </blockquote>
+                    <p class="text-xs font-extrabold text-emerald-900 mt-2">— Gálatas 6:2</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 7: MIS PUBLICACIONES / INVENTARIO                           -->
+        <!-- ================================================================= -->
+        <section id="view-publicaciones" class="hidden animate-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">Mi Inventario y Publicaciones</h2>
+                    <p class="text-sm text-slate-500">Gestiona el stock disponible de tus donativos o catálogo empresarial.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="switchTab('fondos')" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold rounded-xl transition-all">
+                        Apartado Fondos / Donativos
+                    </button>
+                    <button onclick="openPublishModal()" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xs transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                        Nuevo Registro
+                    </button>
+                </div>
+            </div>
+
+            <div id="my-items-container" class="space-y-3"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 8: HISTORIAL DE SOLICITUDES, APORTES Y COMPROBANTES         -->
+        <!-- ================================================================= -->
+        <section id="view-solicitudes" class="hidden animate-fade-in">
+            <div class="mb-5">
+                <h2 class="text-xl font-extrabold text-slate-900">Historial de Solicitudes, Aportes y Comprobantes</h2>
+                <p class="text-sm text-slate-500">Registro de donativos gestionados, aportes a campañas de fondos, compras solidarias y simulaciones.</p>
+            </div>
+
+            <div id="requests-container" class="space-y-3"></div>
+        </section>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE MÓVIL PARA PUBLICAR -->
+    <button onclick="openPublishModal()" aria-label="Publicar medicamento" class="sm:hidden fixed bottom-20 right-4 z-30 w-14 h-14 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-full shadow-lg shadow-emerald-600/30 flex items-center justify-center transition-all">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+    </button>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 z-30 px-1 py-1.5 flex justify-around items-center shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+        <button onclick="switchTab('catalogo')" id="nav-mob-catalogo" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-emerald-600 font-semibold">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+            <span class="text-[10px]">Catálogo</span>
+        </button>
+
+        <button onclick="switchTab('donaciones_varias')" id="nav-mob-donaciones_varias" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-500">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+            <span class="text-[10px]">Ayuda</span>
+        </button>
+
+        <button onclick="switchTab('simulador')" id="nav-mob-simulador" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-500">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+            <span class="text-[10px]">Simular</span>
+        </button>
+
+        <button onclick="switchTab('graficas')" id="nav-mob-graficas" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-500">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+            <span class="text-[10px]">Torta</span>
+        </button>
+
+        <button onclick="switchTab('nosotros')" id="nav-mob-nosotros" class="mob-nav-btn flex flex-col items-center justify-center py-1 px-1.5 rounded-xl text-slate-500">
+            <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            <span class="text-[10px]">Nosotros</span>
+        </button>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: AUTENTICACIÓN, PERFIL Y TOPE DE PRESUPUESTO                  -->
+    <!-- ===================================================================== -->
+    <div id="modal-auth" class="fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-fade-in my-auto">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="auth-modal-title" class="font-bold text-lg text-slate-800">Cuenta S.I.C.S.S.</h3>
+                <button onclick="closeModal('modal-auth')" class="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-200/60">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-6 max-h-[82vh] overflow-y-auto">
+                <div id="auth-tabs" class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-5">
+                    <button type="button" onclick="toggleAuthMode('login')" id="tab-login" class="py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-2xs transition-all">Iniciar Sesión</button>
+                    <button type="button" onclick="toggleAuthMode('register')" id="tab-register" class="py-2 text-sm font-semibold rounded-lg text-slate-500 transition-all">Crear Cuenta</button>
+                </div>
+
+                <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Cédula o RIF</label>
+                        <input type="text" id="login-doc" required placeholder="Ej: V-16543210 o J-30987654-1" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Contraseña</label>
+                        <input type="password" id="login-pass" required placeholder="••••••••" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md transition-all">
+                        Ingresar al Sistema
+                    </button>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 text-[11px] text-slate-600 space-y-1">
+                        <p class="font-bold text-slate-700">Cuentas Demo Nacionales (Clave: 1234):</p>
+                        <p>• Farmacia: <span class="font-mono font-bold">J-30987654-1</span> (La Guaira)</p>
+                        <p>• Ciudadano: <span class="font-mono font-bold">V-16543210</span> (Distrito Capital)</p>
+                    </div>
+                </form>
+
+                <form id="form-register" onsubmit="handleRegisterOrUpdate(event)" class="hidden space-y-3.5">
+                    <div class="flex flex-col items-center">
+                        <div class="relative">
+                            <img id="profile-preview" src="https://placehold.co/150x150/e2e8f0/475569?text=Foto" alt="Avatar" class="w-20 h-20 rounded-full object-cover border-4 border-emerald-50 shadow-md">
+                            <label for="profile-photo-input" class="absolute bottom-0 right-0 bg-emerald-600 hover:bg-emerald-700 text-white p-1.5 rounded-full shadow-lg cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            </label>
+                            <input type="file" id="profile-photo-input" accept="image/*" capture="user" onchange="processImageUpload(this, 'profile-preview', 'profile')" class="hidden">
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-1">Toca la cámara para foto de perfil</span>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tipo de Perfil</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="accountType" value="Persona" checked class="peer sr-only">
+                                <div class="p-2 text-center rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 text-xs font-semibold">
+                                    👤 Ciudadano / Donante
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="accountType" value="Empresa" class="peer sr-only">
+                                <div class="p-2 text-center rounded-xl border border-slate-200 peer-checked:border-indigo-500 peer-checked:bg-indigo-50 peer-checked:text-indigo-800 text-xs font-semibold">
+                                    🏥 Empresa / Farmacia
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nombre Completo o Razón Social</label>
+                        <input type="text" id="reg-name" required placeholder="Ej: Farmacia Salud C.A. / Carlos Ruiz" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Cédula o RIF</label>
+                            <input type="text" id="reg-doc" required placeholder="V-18456789" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp</label>
+                            <input type="tel" id="reg-phone" required placeholder="04141234567" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Estado / Región</label>
+                            <select id="reg-state" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Tope Gasto (USD $)</label>
+                            <input type="number" id="reg-limit" min="10" step="5" value="150" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-emerald-700">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Contraseña</label>
+                        <input type="password" id="reg-pass" required placeholder="Clave de acceso" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+
+                    <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl shadow-md transition-all">
+                        Guardar y Continuar
+                    </button>
+
+                    <button type="button" id="btn-logout" onclick="handleLogout()" class="hidden w-full bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold py-2.5 rounded-xl text-sm">
+                        Cerrar Sesión
+                    </button>
+                </form>
+            </div>
+        </div>
     </div>
-  </div>
 
-  <!-- Modal para registrar nuevo producto de salud o donativo con datos del donante -->
-  <div id="modal-publicar" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="card-header-flex" style="margin-bottom: 12px;">
-        <h3 style="margin: 0;">Registrar Insumo o Donativo</h3>
-        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalPublicar()">Cerrar</button>
-      </div>
-      <form onsubmit="controlador.guardarNuevoProducto(event)">
-        <div class="form-group">
-          <label>Nombre del producto de salud *</label>
-          <input id="pub-nombre" class="form-control" placeholder="Ej. Termómetro infrarrojo" required />
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Categoría</label>
-            <select id="pub-categoria" class="form-control">
-              <option value="Botiquines">Botiquines</option>
-              <option value="Diagnóstico">Diagnóstico</option>
-              <option value="Higiene y Cuidado">Higiene y Cuidado</option>
-              <option value="Suplementos">Suplementos</option>
-              <option value="Insumos Médicos">Insumos Médicos</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>Modalidad</label>
-            <select id="pub-modalidad" class="form-control" onchange="controlador.togglePrecioInput()">
-              <option value="ambos">Venta y Donativo</option>
-              <option value="venta">Solo Venta</option>
-              <option value="donativo">Solo Donativo</option>
-            </select>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group" id="grupo-precio">
-            <label>Precio unitario (USD)</label>
-            <input id="pub-precio" type="number" step="0.01" min="0" value="15.00" class="form-control" />
-          </div>
-          <div class="form-group">
-            <label>Cantidad / Stock *</label>
-            <input id="pub-stock" type="number" min="1" value="10" class="form-control" required />
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Código de lote *</label>
-            <input id="pub-lote" value="LOT-SALUD-2026" class="form-control" required />
-          </div>
-          <div class="form-group">
-            <label>Fecha de vencimiento *</label>
-            <input id="pub-vencimiento" type="date" class="form-control" required />
-          </div>
-        </div>
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: PUBLICAR MEDICAMENTO / INSUMO / STOCK EMPRESARIAL            -->
+    <!-- ===================================================================== -->
+    <div id="modal-publish" class="fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-fade-in my-auto">
+            <div class="px-6 py-4 bg-emerald-600 text-white flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg">Publicar en la Red Nacional</h3>
+                    <p class="text-xs text-emerald-100">Registra un donativo gratuito o inventario solidario</p>
+                </div>
+                <button onclick="closeModal('modal-publish')" class="p-2 text-emerald-100 hover:text-white rounded-full hover:bg-emerald-700/60">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
 
-        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
-        <div class="subtitle" style="font-weight:700; color:var(--success); margin-bottom:8px;">
-          Datos de contacto del donante / aliado (para que el solicitante lo contacte)
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Cédula del donante *</label>
-            <input id="pub-cedula" class="form-control" placeholder="Ej. V-24.567.890" required />
-          </div>
-          <div class="form-group">
-            <label>Teléfono del donante *</label>
-            <input id="pub-telefono" class="form-control" placeholder="Ej. +58 412-555-0192" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Contacto alternativo (WhatsApp / correo / horario)</label>
-          <input id="pub-contacto-extra" class="form-control" placeholder="Ej. WhatsApp disponible de 8am a 6pm" />
-        </div>
+            <form id="form-publish" onsubmit="handlePublishItem(event)" class="p-6 space-y-3.5 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Fotografía del Producto / Lote</label>
+                    <div class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-3 text-center bg-slate-50 transition-colors">
+                        <img id="product-preview" src="" alt="Vista previa" class="hidden w-full h-40 object-cover rounded-xl mb-2">
+                        <div id="product-upload-placeholder" class="py-3">
+                            <p class="text-xs font-semibold text-slate-700">Toca para tomar foto con la cámara o subir imagen</p>
+                            <p class="text-[10px] text-slate-400">Verifica que el empaque y fecha sean legibles</p>
+                        </div>
+                        <label for="product-photo-input" class="inline-block px-4 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 shadow-2xs cursor-pointer hover:bg-slate-100">
+                            📷 Capturar / Seleccionar Foto
+                        </label>
+                        <input type="file" id="product-photo-input" accept="image/*" capture="environment" onchange="processImageUpload(this, 'product-preview', 'product')" class="hidden">
+                    </div>
+                </div>
 
-        <div class="form-group">
-          <label>Descripción</label>
-          <input id="pub-desc" class="form-control" placeholder="Condiciones de uso o entrega" />
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Nombre del Medicamento o Insumo *</label>
+                    <input type="text" id="pub-name" required placeholder="Ej: Losartán Potásico 50mg (Caja x 30)" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Categoría</label>
+                        <select id="pub-category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="Analgésicos">Analgésicos / Fiebre</option>
+                            <option value="Antibióticos">Antibióticos</option>
+                            <option value="Crónicos">Tratamiento Crónico</option>
+                            <option value="Pediátricos">Pediátricos</option>
+                            <option value="Insumos Médicos">Insumos Médicos</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Estado / Región *</label>
+                        <select id="pub-state" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Stock *</label>
+                        <input type="number" id="pub-stock" min="1" value="1" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Código Lote *</label>
+                        <input type="text" id="pub-lot" required placeholder="L-2026A" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-mono uppercase">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Vencimiento *</label>
+                        <input type="date" id="pub-expiry" required class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Modalidad de Entrega</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pubModality" value="Donativo" checked onchange="togglePriceField()" class="peer sr-only">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-800 text-xs font-bold">
+                                🎁 Donativo Gratuito
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="pubModality" value="Venta Solidaria" onchange="togglePriceField()" class="peer sr-only">
+                            <div class="p-2.5 text-center rounded-xl border border-slate-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 peer-checked:text-blue-800 text-xs font-bold">
+                                🤝 Venta Solidaria
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="price-field-container" class="hidden bg-blue-50/70 p-3 rounded-xl border border-blue-100">
+                    <label class="block text-xs font-semibold text-blue-800 uppercase mb-1">Precio Solidario Referencial (USD $)</label>
+                    <input type="number" id="pub-price" step="0.01" min="0" placeholder="Ej: 4.50" class="w-full px-3.5 py-2 bg-white border border-blue-200 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">WhatsApp de Contacto *</label>
+                    <input type="tel" id="pub-phone" required placeholder="04141234567" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-1">Detalles / Dirección de Entrega</label>
+                    <textarea id="pub-desc" rows="2" placeholder="Ej: Caja sellada, entrega en farmacia o punto acordado..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all">
+                    Publicar en Red Nacional
+                </button>
+            </form>
         </div>
-        <button type="submit" class="btn btn-success btn-block">Guardar y verificar en inventario</button>
-      </form>
     </div>
-  </div>
 
-  <!-- Modal para que el solicitante solicite un donativo y vea/contacte al donante -->
-  <div id="modal-solicitar" class="modal-backdrop">
-    <div class="modal-box">
-      <div class="card-header-flex" style="margin-bottom: 10px;">
-        <h3 style="margin: 0;">Solicitar Donativo y Contactar Donante</h3>
-        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalSolicitar()">Cerrar</button>
-      </div>
-      <div id="info-donante-modal" class="donor-box"></div>
-      <form onsubmit="controlador.confirmarSolicitudDonativo(event)">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Tu nombre (solicitante) *</label>
-            <input id="sol-nombre" class="form-control" placeholder="Ej. Laura Rodríguez" required />
-          </div>
-          <div class="form-group">
-            <label>Tu cédula *</label>
-            <input id="sol-cedula" class="form-control" placeholder="Ej. V-27.123.456" required />
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Tu teléfono de contacto *</label>
-            <input id="sol-telefono" class="form-control" placeholder="Ej. +58 414-000-1122" required />
-          </div>
-          <div class="form-group">
-            <label>Cantidad solicitada *</label>
-            <input id="sol-cantidad" type="number" min="1" value="1" class="form-control" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label>Motivo o necesidad de salud *</label>
-          <input id="sol-motivo" class="form-control" placeholder="Ej. Atención en casa o centro comunitario" required />
-        </div>
-        <button type="submit" class="btn btn-success btn-block">Enviar solicitud y habilitar contacto</button>
-      </form>
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: DETALLE Y SOLICITUD / CONTACTO DIRECTO WHATSAPP              -->
+    <!-- ===================================================================== -->
+    <div id="modal-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-2xs z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden animate-fade-in my-auto" id="detail-modal-content"></div>
     </div>
-  </div>
 
-  <!-- Barra de navegación inferior Ionic (5 pestañas) -->
-  <nav class="ion-tab-bar">
-    <button id="tab-catalogo" class="ion-tab-btn active" onclick="controlador.cambiarTab('catalogo')">
-      <span>🩺</span>
-      <span>Catálogo</span>
-    </button>
-    <button id="tab-donativos" class="ion-tab-btn" onclick="controlador.cambiarTab('donativos')">
-      <span>💚</span>
-      <span>Donativos</span>
-    </button>
-    <button id="tab-simulacion" class="ion-tab-btn" onclick="controlador.cambiarTab('simulacion')">
-      <span>📊</span>
-      <span>Simulación</span>
-    </button>
-    <button id="tab-carrito" class="ion-tab-btn" onclick="controlador.cambiarTab('carrito')">
-      <span>🛒</span>
-      <span>Carrito</span>
-      <span id="badge-carrito" class="tab-badge" style="display: none;">0</span>
-    </button>
-    <button id="tab-actividad" class="ion-tab-btn" onclick="controlador.cambiarTab('actividad')">
-      <span>👤</span>
-      <span>Ingreso/Tope</span>
-    </button>
-  </nav>
+    <script>
+        const VENEZUELA_STATES = [
+            "La Guaira", "Distrito Capital", "Miranda", "Carabobo", "Aragua",
+            "Zulia", "Lara", "Bolívar", "Anzoátegui", "Táchira", "Mérida",
+            "Falcón", "Monagas", "Sucre", "Nueva Esparta", "Barinas", "Portuguesa",
+            "Guárico", "Trujillo", "Yaracuy", "Cojedes", "Apure", "Amazonas", "Delta Amacuro"
+        ];
 
-  <script>
-    class ModeloSalud {
-      static fechaFutura(dias) {
-        const d = new Date();
-        d.setDate(d.getDate() + dias);
-        return d.toISOString().split("T")[0];
-      }
+        const STORAGE_KEYS = {
+            USERS: 'sicss_users_v2',
+            CURRENT_USER: 'sicss_session_v2',
+            ITEMS: 'sicss_items_v2',
+            VARIAS: 'sicss_varias_v1',
+            FUNDS: 'sicss_funds_v2',
+            REQUESTS: 'sicss_requests_v2'
+        };
 
-      static estaVencido(fechaVencimiento) {
-        const hoy = new Date();
-        hoy.setHours(0, 0, 0, 0);
-        const venc = new Date(fechaVencimiento + "T00:00:00");
-        return venc < hoy;
-      }
+        let currentUser = null;
+        let currentModalityFilter = 'Todos';
+        let currentVariaFilter = 'Todos';
+        let tempProfileBase64 = '';
+        let tempProductBase64 = '';
+        let tempVariaBase64 = '';
+        let simulatorCart = [];
+        let pieChartInstance = null;
+        let simLivePieInstance = null;
+        let barChartInstance = null;
 
-      static diasParaVencer(fechaVencimiento) {
-        const hoy = new Date();
-        hoy.setHours(0, 0, 0, 0);
-        const venc = new Date(fechaVencimiento + "T00:00:00");
-        return Math.ceil(
+        window.onload = function() {
+            populateStateSelectors();
+            seedInitialData();
+            loadSession();
+            updateHeaderUI();
+            renderCatalog();
+            renderVarias();
+            renderFunds();
+            updateStats();
+            initCharts();
+            initSimulator();
+        };
+
+        function populateStateSelectors() {
+            ['filter-state', 'reg-state', 'pub-state', 'varia-state', 'fondo-state'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                VENEZUELA_STATES.forEach(st => {
+                    el.add(new Option(st, st));
+                });
+            });
+        }
+
+        function seedInitialData() {
+            if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
+                const defaultUsers = [
+                    {
+                        id: 'u_farmacia_1',
+                        name: 'Farmacia Comunitaria La Esperanza C.A.',
+                        doc: 'J-30987654-1',
+                        phone: '584141234567',
+                        state: 'La Guaira',
+                        limit: 500,
+                        spent: 0,
+                        pass: '1234',
+                        type: 'Empresa',
+                        avatar: 'https://placehold.co/150x150/e0e7ff/3730a3?text=Farmacia'
+                    },
+                    {
+                        id: 'u_persona_1',
+                        name: 'Dra. Elena Mendoza',
+                        doc: 'V-16543210',
+                        phone: '584127654321',
+                        state: 'Distrito Capital',
+                        limit: 150,
+                        spent: 0,
+                        pass: '1234',
+                        type: 'Persona',
+                        avatar: 'https://placehold.co/150x150/d1fae5/065f46?text=Elena'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(defaultUsers));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.ITEMS)) {
+                const nextYear = new Date();
+                nextYear.setFullYear(nextYear.getFullYear() + 1);
+                const nextYearStr = nextYear.toISOString().split('T')[0];
+
+                const defaultItems = [
+                    {
+                        id: 'item_1',
+                        name: 'Amoxicilina 500mg (Caja x 21 Cápsulas)',
+                        category: 'Antibióticos',
+                        state: 'La Guaira',
+                        lot: 'L-2026AMX',
+                        modality: 'Venta Solidaria',
+                        price: 4.50,
+                        stock: 30,
+                        expiry: nextYearStr,
+                        phone: '584141234567',
+                        desc: 'Disponible con récipe médico a precio solidario.',
+                        image: 'https://placehold.co/600x400/eff6ff/1d4ed8?text=Amoxicilina+500mg',
+                        ownerId: 'u_farmacia_1',
+                        ownerName: 'Farmacia Comunitaria La Esperanza C.A.',
+                        ownerDoc: 'J-30987654-1',
+                        ownerType: 'Empresa',
+                        ownerAvatar: 'https://placehold.co/150x150/e0e7ff/3730a3?text=Farmacia'
+                    },
+                    {
+                        id: 'item_2',
+                        name: 'Losartán Potásico 50mg (Blíster x 30)',
+                        category: 'Crónicos',
+                        state: 'Distrito Capital',
+                        lot: 'L-8842LOS',
+                        modality: 'Donativo',
+                        price: 0,
+                        stock: 4,
+                        expiry: nextYearStr,
+                        phone: '584127654321',
+                        desc: 'Donativo gratuito para paciente con informe médico.',
+                        image: 'https://placehold.co/600x400/ecfdf5/047857?text=Losartan+50mg',
+                        ownerId: 'u_persona_1',
+                        ownerName: 'Dra. Elena Mendoza',
+                        ownerDoc: 'V-16543210',
+                        ownerType: 'Persona',
+                        ownerAvatar: 'https://placehold.co/150x150/d1fae5/065f46?text=Elena'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(defaultItems));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.VARIAS)) {
+                const defaultVarias = [
+                    {
+                        id: 'var_1',
+                        donorName: 'Wilmer Rivas',
+                        category: 'Ropa y Calzado',
+                        state: 'La Guaira',
+                        qty: 8,
+                        condition: 'Buen estado',
+                        desc: 'Franela, camisas casuales y calzado en buen estado para adultos.',
+                        phone: '584140000000',
+                        image: 'https://placehold.co/600x400/fef3c7/92400e?text=Donacion+Ropa'
+                    },
+                    {
+                        id: 'var_2',
+                        donorName: 'Comunidad Solidaria Vargas',
+                        category: 'Alimentos / Comida',
+                        state: 'La Guaira',
+                        qty: 6,
+                        condition: 'Nuevo / Sellado',
+                        desc: 'Bolsas con arroz, harina de maíz, caraotas y pasta.',
+                        phone: '584120000000',
+                        image: 'https://placehold.co/600x400/d1fae5/065f46?text=Alimentos+Solidarios'
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.VARIAS, JSON.stringify(defaultVarias));
+            }
+
+            if (!localStorage.getItem(STORAGE_KEYS.FUNDS)) {
+                const defaultFunds = [
+                    {
+                        id: 'fund_1',
+                        title: 'Necesito ayudar a mi mamá con exámenes y tratamiento',
+                        category: 'Salud Familiar',
+                        goal: 100,
+                        raised: 25,
+                        owner: 'Familia Rivas',
+                        state: 'La Guaira',
+                        phone: '584140000000',
+                        paymentInfo: 'Pago Móvil / Coordinación directa por WhatsApp',
+                        desc: 'Apoyo solidario para exámenes médicos y medicinas de mamá.',
+                        donationsLog: [
+                            { donor: 'Aliado Solidario', amount: 25, date: 'Hoy' }
+                        ]
+                    }
+                ];
+                localStorage.setItem(STORAGE_KEYS.FUNDS, JSON.stringify(defaultFunds));
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                error: 'bg-rose-600 text-white',
+                info: 'bg-slate-800 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 pointer-events-auto animate-fade-in`;
+            toast.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100 font-bold">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => { if (toast.parentElement) toast.remove(); }, 3500);
+        }
+
+        // --- Apartado Extra de Recaudación y Donativos Reflejados Abajo ---
+        function handleCreateFundCampaign(e) {
+            e.preventDefault();
+            const title = document.getElementById('fondo-title').value.trim();
+            const category = document.getElementById('fondo-category').value;
+            const goal = parseFloat(document.getElementById('fondo-goal').value || 50);
+            const owner = document.getElementById('fondo-owner').value.trim();
+            const state = document.getElementById('fondo-state').value;
+            const phone = document.getElementById('fondo-phone').value.trim();
+            const paymentInfo = document.getElementById('fondo-payment-info').value.trim();
+            const desc = document.getElementById('fondo-desc').value.trim();
+
+            const funds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FUNDS) || '[]');
+            funds.unshift({
+                id: 'fund_' + Date.now(),
+                title,
+                category,
+                goal,
+                raised: 0,
+                owner,
+                state,
+                phone,
+                paymentInfo,
+                desc,
+                donationsLog: []
+            });
+            localStorage.setItem(STORAGE_KEYS.FUNDS, JSON.stringify(funds));
+            document.getElementById('form-fondo').reset();
+            renderFunds();
+            updateStats();
+            showToast('¡Campaña publicada! Ya aparece abajo para recibir donativos.', 'success');
+        }
+
+        function renderFunds() {
+            const container = document.getElementById('fondos-grid');
+            const badge = document.getElementById('fondos-count-badge');
+            const funds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FUNDS) || '[]');
+            if (badge) badge.textContent = `${funds.length} ${funds.length === 1 ? 'campaña' : 'campañas'}`;
+
+            if (funds.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Aún no hay campañas publicadas. Usa el formulario de arriba para crear la primera.</div>`;
+                return;
+            }
+
+            container.innerHTML = funds.map(f => {
+                const raised = Number(f.raised || 0);
+                const goal = Math.max(1, Number(f.goal || 1));
+                const pct = Math.min(100, Math.round((raised / goal) * 100));
+                let cleanPhone = f.phone.replace(/\D/g, '');
+                if (cleanPhone.startsWith('0')) cleanPhone = '58' + cleanPhone.substring(1);
+
+                const shareText = encodeURIComponent(
+                    `🤝 *Apoyo Solidario - S.I.C.S.S.*\nCampaña: *${f.title}*\nPor: ${f.owner} (${f.state})\nRecaudado: $${raised.toFixed(2)} de $${goal.toFixed(2)}\n${f.paymentInfo ? 'Datos: ' + f.paymentInfo : ''}`
+                );
+                const waContactMsg = encodeURIComponent(`Hola *${f.owner}*, te escribo desde *S.I.C.S.S.* para apoyar tu campaña: *${f.title}*.`);
+
+                const logs = Array.isArray(f.donationsLog) ? f.donationsLog : [];
+                const donationsHtml = logs.length > 0
+                    ? logs.map(d => `
+                        <div class="flex items-center justify-between text-xs bg-emerald-50/80 border border-emerald-200/70 px-3 py-1.5 rounded-lg">
+                            <span class="font-semibold text-emerald-950">💚 ${d.donor}</span>
+                            <span class="font-extrabold text-emerald-700">+$${Number(d.amount).toFixed(2)} <span class="text-[10px] font-normal text-slate-500">(${d.date})</span></span>
+                        </div>`).join('')
+                    : `<p class="text-[11px] text-slate-400 italic">Aún no hay donativos registrados en esta campaña.</p>`;
+
+                return `
+                <article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-2xs flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-[10px] font-bold bg-rose-50 text-rose-700 px-2.5 py-0.5 rounded-full border border-rose-200">${f.category}</span>
+                                <span class="text-xs font-semibold text-slate-500">📍 ${f.state} • <strong>${f.owner}</strong></span>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-lg font-extrabold text-emerald-700">$${raised.toFixed(2)}</p>
+                                <p class="text-[11px] text-slate-500">Meta: $${goal.toFixed(2)} (${pct}%)</p>
+                            </div>
+                        </div>
+
+                        <h4 class="font-extrabold text-base text-slate-900">${f.title}</h4>
+                        <p class="text-xs text-slate-600">${f.desc}</p>
+
+                        ${f.paymentInfo ? `<div class="text-[11px] bg-slate-100 text-slate-700 px-3 py-2 rounded-xl font-medium">💳 <strong>Datos de aporte:</strong> ${f.paymentInfo}</div>` : ''}
+
+                        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                            <div class="h-full bg-gradient-to-r from-rose-500 to-emerald-500 transition-all duration-300" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de aporte directo de personas en el sistema -->
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200/80 space-y-2">
+                        <p class="text-[11px] font-bold text-slate-700">Hacer donativo directo a esta campaña:</p>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <input type="text" id="donor-name-${f.id}" value="${currentUser ? currentUser.name : ''}" placeholder="Tu nombre" class="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs">
+                            <input type="number" id="donor-amount-${f.id}" min="0.5" step="0.5" placeholder="Monto $" class="w-full sm:w-24 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs font-bold">
+                            <button onclick="donateDirectlyToFund('${f.id}')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition-all shrink-0">
+                                Donar
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Donativos reflejados debajo de la campaña -->
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        <p class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Donativos reflejados:</p>
+                        <div class="space-y-1.5 max-h-36 overflow-y-auto">${donationsHtml}</div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 pt-1">
+                        <a href="https://wa.me/${cleanPhone}?text=${waContactMsg}" target="_blank" class="flex-1 py-2 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl text-center">
+                            Contactar por WhatsApp
+                        </a>
+                        <a href="https://wa.me/?text=${shareText}" target="_blank" class="py-2 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-xl">
+                            Compartir
+                        </a>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function donateDirectlyToFund(fundId) {
+            const amountInput = document.getElementById(`donor-amount-${fundId}`);
+            const nameInput = document.getElementById(`donor-name-${fundId}`);
+            const amount = parseFloat(amountInput.value || 0);
+            const donorName = (nameInput.value || '').trim() || (currentUser ? currentUser.name : 'Persona en el Sistema');
+
+            if (isNaN(amount) || amount <= 0) {
+                showToast('Ingresa un monto válido para donar', 'error');
+                return;
+            }
+
+            const budget = getActiveUserBudget();
+            if (currentUser && (budget.spent + amount > budget.limit)) {
+                showToast('Ese donativo supera tu tope disponible en el perfil', 'error');
+                return;
+            }
+
+            let funds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FUNDS) || '[]');
+            const idx = funds.findIndex(f => f.id === fundId);
+            if (idx === -1) return;
+
+            const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            funds[idx].raised = Number(funds[idx].raised || 0) + amount;
+            funds[idx].donationsLog = funds[idx].donationsLog || [];
+            funds[idx].donationsLog.unshift({ donor: donorName, amount, date: timeLabel });
+            localStorage.setItem(STORAGE_KEYS.FUNDS, JSON.stringify(funds));
+
+            if (currentUser) {
+                currentUser.spent = Number(currentUser.spent || 0) + amount;
+                localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+                let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                users = users.map(u => u.id === currentUser.id ? currentUser : u);
+                localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            }
+
+            const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+            requests.unshift({
+                id: 'aporte_' + Date.now(),
+                itemName: `Donativo a: ${funds[idx].title}`,
+                modality: `Aporte de ${donorName}`,
+                total: amount,
+                ownerName: funds[idx].owner,
+                state: funds[idx].state,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
+
+            amountInput.value = '';
+            renderFunds();
+            updateStats();
+            recalculateSimulator();
+            showToast(`¡Donativo de $${amount.toFixed(2)} reflejado en la campaña!`, 'success');
+        }
+
+        // --- Imágenes y Donaciones Varias ---
+        function processImageUpload(input, previewId, targetType) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = targetType === 'profile' ? 280 : 680;
+                    const scaleSize = MAX_WIDTH / img.width;
+                    canvas.width = scaleSize < 1 ? MAX_WIDTH : img.width;
+                    canvas.height = scaleSize < 1 ? img.height * scaleSize : img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.72);
+                    const previewEl = document.getElementById(previewId);
+                    previewEl.src = compressed;
+                    previewEl.classList.remove('hidden');
+                    if (targetType === 'profile') tempProfileBase64 = compressed;
+                    else {
+                        tempProductBase64 = compressed;
+                        document.getElementById('product-upload-placeholder').classList.add('hidden');
+                    }
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function processVariaPhoto(input) {
+            const file = input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 640;
+                    const scale = MAX_WIDTH / img.width;
+                    canvas.width = scale < 1 ? MAX_WIDTH : img.width;
+                    canvas.height = scale < 1 ? img.height * scale : img.height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    tempVariaBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    const prev = document.getElementById('varia-preview');
+                    prev.src = tempVariaBase64;
+                    prev.classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function setVariaFilter(cat) {
+            currentVariaFilter = cat;
+            document.querySelectorAll('.varia-pill').forEach(btn => {
+                btn.className = btn.dataset.varia === cat
+                    ? 'varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-white whitespace-nowrap'
+                    : 'varia-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 whitespace-nowrap';
+            });
+            renderVarias();
+        }
+
+        function handlePublishVaria(e) {
+            e.preventDefault();
+            const donorName = document.getElementById('varia-donor-name').value.trim();
+            const category = document.getElementById('varia-category').value;
+            const state = document.getElementById('varia-state').value;
+            const qty = parseInt(document.getElementById('varia-qty').value || 1, 10);
+            const condition = document.getElementById('varia-condition').value;
+            const desc = document.getElementById('varia-desc').value.trim();
+            const phone = document.getElementById('varia-phone').value.trim();
+
+            const fallbackMap = {
+                'Ropa y Calzado': 'https://placehold.co/600x400/fef3c7/92400e?text=Ropa+y+Calzado',
+                'Alimentos / Comida': 'https://placehold.co/600x400/d1fae5/065f46?text=Alimentos',
+                'Agua Potable': 'https://placehold.co/600x400/e0f2fe/0369a1?text=Agua+Potable',
+                'Otros Insumos': 'https://placehold.co/600x400/f3e8ff/6b21a8?text=Otros+Insumos'
+            };
+
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.VARIAS) || '[]');
+            list.unshift({
+                id: 'var_' + Date.now(),
+                donorName, category, state, qty, condition, desc, phone,
+                image: tempVariaBase64 || fallbackMap[category]
+            });
+            localStorage.setItem(STORAGE_KEYS.VARIAS, JSON.stringify(list));
+            document.getElementById('form-donacion-varia').reset();
+            tempVariaBase64 = '';
+            document.getElementById('varia-preview').classList.add('hidden');
+            renderVarias();
+            updateStats();
+            showToast('¡Donación registrada y publicada!', 'success');
+        }
+
+        function renderVarias() {
+            const grid = document.getElementById('varias-grid');
+            const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.VARIAS) || '[]');
+            const filtered = list.filter(v => v.qty > 0 && (currentVariaFilter === 'Todos' || v.category === currentVariaFilter));
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No hay donaciones registradas en este rubro todavía.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(v => {
+                let cleanPhone = v.phone.replace(/\D/g, '');
+                if (cleanPhone.startsWith('0')) cleanPhone = '58' + cleanPhone.substring(1);
+                const msg = encodeURIComponent(`Hola *${v.donorName}*, te contacto desde *S.I.C.S.S.* por tu donación de *${v.category}* (${v.state}): ${v.desc}`);
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-36 bg-slate-100">
+                            <img src="${v.image}" alt="${v.category}" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">${v.category}</span>
+                            <span class="absolute top-2.5 right-2.5 bg-white/90 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-md">📍 ${v.state}</span>
+                            <span class="absolute bottom-2 right-2.5 bg-slate-900/80 text-white text-[11px] font-semibold px-2 py-0.5 rounded-lg">Cant: ${v.qty}</span>
+                        </div>
+                        <div class="p-4">
+                            <p class="text-[11px] font-bold text-slate-500">Donante: <span class="text-slate-800">${v.donorName}</span> • ${v.condition}</p>
+                            <p class="text-xs text-slate-700 mt-1.5">${v.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <a href="https://wa.me/${cleanPhone}?text=${msg}" target="_blank" onclick="registrarSolicitudVaria('${v.id}')" class="flex-1 text-center py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all">
+                            Contactar Donante
+                        </a>
+                        <button onclick="eliminarVaria('${v.id}')" class="px-2.5 py-2 text-xs text-slate-400 hover:text-rose-600 rounded-xl">✕</button>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function registrarSolicitudVaria(id) {
+            let list = JSON.parse(localStorage.getItem(STORAGE_KEYS.VARIAS) || '[]');
+            const idx = list.findIndex(x => x.id === id);
+            if (idx !== -1 && list[idx].qty > 0) {
+                list[idx].qty -= 1;
+                localStorage.setItem(STORAGE_KEYS.VARIAS, JSON.stringify(list));
+                const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+                requests.unshift({
+                    id: 'var_req_' + Date.now(),
+                    itemName: `${list[idx].category}: ${list[idx].desc}`,
+                    modality: 'Donativo Solidario',
+                    total: 0,
+                    ownerName: list[idx].donorName,
+                    state: list[idx].state,
+                    date: new Date().toLocaleString()
+                });
+                localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
+                renderVarias();
+                updateStats();
+            }
+        }
+
+        function eliminarVaria(id) {
+            let list = JSON.parse(localStorage.getItem(STORAGE_KEYS.VARIAS) || '[]');
+            list = list.filter(x => x.id !== id);
+            localStorage.setItem(STORAGE_KEYS.VARIAS, JSON.stringify(list));
+            renderVarias();
+            updateStats();
+        }
+
+        // --- Autenticación, Perfil y Tope ---
+        function loadSession() {
+            const saved = localStorage.getItem(STORAGE_KEYS.CURRENT_USER);
+            if (saved) currentUser = JSON.parse(saved);
+        }
+
+        function getActiveUserBudget() {
+            if (currentUser) return { limit: Number(currentUser.limit || 150), spent: Number(currentUser.spent || 0) };
+            return { limit: 150, spent: 0 };
+        }
+
+        function updateHeaderUI() {
+            const area = document.getElementById('header-user-area');
+            if (currentUser) {
+                area.innerHTML = `
+                    <button onclick="openAuthModal()" class="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 pl-1.5 pr-2.5 py-1 rounded-full transition-all">
+                        <img src="${currentUser.avatar}" alt="Perfil" class="w-7 h-7 rounded-full object-cover border border-white">
+                        <div class="text-left hidden sm:block">
+                            <p class="text-xs font-bold text-slate-800 leading-tight max-w-[110px] truncate">${currentUser.name}</p>
+                            <span class="text-[9px] bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded font-bold">${currentUser.state || 'NACIONAL'}</span>
+                        </div>
+                    </button>`;
+            } else {
+                area.innerHTML = `<button onclick="openAuthModal()" class="text-xs font-bold text-slate-700 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 px-3 py-2 rounded-xl transition-all">Entrar / Perfil</button>`;
+            }
+        }
+
+        function openAuthModal() {
+            const modal = document.getElementById('modal-auth');
+            const authTabs = document.getElementById('auth-tabs');
+            const formLogin = document.getElementById('form-login');
+            const formReg = document.getElementById('form-register');
+            const btnLogout = document.getElementById('btn-logout');
+            const title = document.getElementById('auth-modal-title');
+
+            if (currentUser) {
+                title.textContent = 'Mi Perfil y Tope de Presupuesto';
+                authTabs.classList.add('hidden');
+                formLogin.classList.add('hidden');
+                formReg.classList.remove('hidden');
+                btnLogout.classList.remove('hidden');
+                document.getElementById('reg-name').value = currentUser.name;
+                document.getElementById('reg-doc').value = currentUser.doc;
+                document.getElementById('reg-phone').value = currentUser.phone;
+                document.getElementById('reg-state').value = currentUser.state || 'La Guaira';
+                document.getElementById('reg-limit').value = currentUser.limit || 150;
+                document.getElementById('reg-pass').value = currentUser.pass;
+                document.getElementById('profile-preview').src = currentUser.avatar;
+                tempProfileBase64 = currentUser.avatar;
+                document.getElementsByName('accountType').forEach(r => r.checked = (r.value === currentUser.type));
+            } else {
+                title.textContent = 'Acceso Red Nacional S.I.C.S.S.';
+                authTabs.classList.remove('hidden');
+                btnLogout.classList.add('hidden');
+                toggleAuthMode('login');
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function toggleAuthMode(mode) {
+            const tabLogin = document.getElementById('tab-login');
+            const tabReg = document.getElementById('tab-register');
+            const formLogin = document.getElementById('form-login');
+            const formReg = document.getElementById('form-register');
+            if (mode === 'login') {
+                tabLogin.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-2xs';
+                tabReg.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500';
+                formLogin.classList.remove('hidden');
+                formReg.classList.add('hidden');
+            } else {
+                tabReg.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-slate-800 shadow-2xs';
+                tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500';
+                formReg.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+                tempProfileBase64 = '';
+                document.getElementById('profile-preview').src = 'https://placehold.co/150x150/e2e8f0/475569?text=Foto';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const docInput = document.getElementById('login-doc').value.trim().toUpperCase();
+            const passInput = document.getElementById('login-pass').value;
+            const users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+            const found = users.find(u => u.doc.toUpperCase() === docInput && u.pass === passInput);
+            if (found) {
+                currentUser = found;
+                localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+                updateHeaderUI();
+                updateStats();
+                recalculateSimulator();
+                renderFunds();
+                closeModal('modal-auth');
+                showToast(`¡Bienvenido, ${currentUser.name}!`, 'success');
+                renderMyItems();
+            } else {
+                showToast('Cédula/RIF o contraseña incorrectos', 'error');
+            }
+        }
+
+        function handleRegisterOrUpdate(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const doc = document.getElementById('reg-doc').value.trim().toUpperCase();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const state = document.getElementById('reg-state').value;
+            const limit = parseFloat(document.getElementById('reg-limit').value || 150);
+            const pass = document.getElementById('reg-pass').value;
+            const type = document.querySelector('input[name="accountType"]:checked').value;
+            const avatar = tempProfileBase64 || `https://placehold.co/150x150/d1fae5/065f46?text=${encodeURIComponent(name.substring(0,2).toUpperCase())}`;
+            let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+
+            if (currentUser) {
+                currentUser = { ...currentUser, name, doc, phone, state, limit, pass, type, avatar };
+                users = users.map(u => u.id === currentUser.id ? currentUser : u);
+                showToast('Perfil y tope actualizados', 'success');
+            } else {
+                if (users.some(u => u.doc.toUpperCase() === doc)) {
+                    showToast('Ya existe una cuenta con esa Cédula o RIF', 'error');
+                    return;
+                }
+                const newUser = { id: 'u_' + Date.now(), name, doc, phone, state, limit, spent: 0, pass, type, avatar };
+                users.push(newUser);
+                currentUser = newUser;
+                showToast('¡Cuenta creada!', 'success');
+            }
+
+            localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+            localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+            updateHeaderUI();
+            updateStats();
+            recalculateSimulator();
+            renderFunds();
+            closeModal('modal-auth');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem(STORAGE_KEYS.CURRENT_USER);
+            updateHeaderUI();
+            updateStats();
+            recalculateSimulator();
+            renderFunds();
+            closeModal('modal-auth');
+            switchTab('catalogo');
+            showToast('Sesión cerrada', 'info');
+        }
+
+        // --- Publicación y Catálogo de Salud ---
+        function openPublishModal() {
+            if (!currentUser) {
+                showToast('Inicia sesión o crea tu perfil para publicar', 'info');
+                openAuthModal();
+                return;
+            }
+            document.getElementById('form-publish').reset();
+            tempProductBase64 = '';
+            document.getElementById('product-preview').classList.add('hidden');
+            document.getElementById('product-upload-placeholder').classList.remove('hidden');
+            document.getElementById('price-field-container').classList.add('hidden');
+            document.getElementById('pub-phone').value = currentUser.phone || '';
+            document.getElementById('pub-state').value = currentUser.state || 'La Guaira';
+            document.getElementById('modal-publish').classList.remove('hidden');
+        }
+
+        function togglePriceField() {
+            const mod = document.querySelector('input[name="pubModality"]:checked').value;
+            const container = document.getElementById('price-field-container');
+            const priceInput = document.getElementById('pub-price');
+            if (mod === 'Venta Solidaria') {
+                container.classList.remove('hidden');
+                priceInput.required = true;
+            } else {
+                container.classList.add('hidden');
+                priceInput.required = false;
+                priceInput.value = '';
+            }
+        }
+
+        function checkExpiryStatus(expiryDateStr) {
+            const today = new Date();
+            today.setHours(0,0,0,0);
+            const exp = new Date(expiryDateStr + 'T00:00:00');
+            const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) return { label: 'Vencido', color: 'bg-rose-100 text-rose-700', expired: true };
+            if (diffDays <= 45) return { label: `Vence pronto (${expiryDateStr})`, color: 'bg-amber-100 text-amber-800', expired: false };
+            return { label: `Vence: ${expiryDateStr}`, color: 'bg-slate-100 text-slate-600', expired: false };
+        }
+
+        function handlePublishItem(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const name = document.getElementById('pub-name').value.trim();
+            const category = document.getElementById('pub-category').value;
+            const state = document.getElementById('pub-state').value;
+            const stock = parseInt(document.getElementById('pub-stock').value, 10);
+            const lot = document.getElementById('pub-lot').value.trim().toUpperCase();
+            const expiry = document.getElementById('pub-expiry').value;
+            const modality = document.querySelector('input[name="pubModality"]:checked').value;
+            const price = modality === 'Venta Solidaria' ? parseFloat(document.getElementById('pub-price').value || 0) : 0;
+            const phone = document.getElementById('pub-phone').value.trim();
+            const desc = document.getElementById('pub-desc').value.trim() || 'Disponible para entrega solidaria.';
+
+            if (checkExpiryStatus(expiry).expired) {
+                showToast('No se pueden publicar insumos vencidos.', 'error');
+                return;
+            }
+
+            const newItem = {
+                id: 'item_' + Date.now(),
+                name, category, state, lot, modality, price, stock, expiry, phone, desc,
+                image: tempProductBase64 || `https://placehold.co/600x400/ecfdf5/047857?text=${encodeURIComponent(name.substring(0, 18))}`,
+                ownerId: currentUser.id,
+                ownerName: currentUser.name,
+                ownerDoc: currentUser.doc,
+                ownerType: currentUser.type,
+                ownerAvatar: currentUser.avatar
+            };
+
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            items.unshift(newItem);
+            localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+            closeModal('modal-publish');
+            renderCatalog();
+            renderMyItems();
+            populateSimulatorSelect();
+            updateStats();
+            updateBarFromCatalog();
+            showToast('¡Insumo publicado!', 'success');
+        }
+
+        function setModalityFilter(modality) {
+            currentModalityFilter = modality;
+            document.querySelectorAll('.mod-pill').forEach(btn => {
+                btn.classList.toggle('ring-2', btn.dataset.mod === modality);
+                btn.classList.toggle('ring-offset-1', btn.dataset.mod === modality);
+                btn.classList.toggle('ring-slate-800', btn.dataset.mod === modality);
+            });
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('catalog-grid');
+            const empty = document.getElementById('catalog-empty');
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            const stateFilter = document.getElementById('filter-state').value;
+            const catFilter = document.getElementById('filter-category').value;
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+
+            const filtered = items.filter(item => {
+                if (item.stock <= 0 || checkExpiryStatus(item.expiry).expired) return false;
+                const matchesQuery = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || (item.lot && item.lot.toLowerCase().includes(query));
+                const matchesState = stateFilter === 'Todos' || item.state === stateFilter;
+                const matchesCat = catFilter === 'Todas' || item.category === catFilter;
+                let matchesMod = true;
+                if (currentModalityFilter === 'Donativo') matchesMod = item.modality === 'Donativo';
+                if (currentModalityFilter === 'Venta Solidaria') matchesMod = item.modality === 'Venta Solidaria';
+                if (currentModalityFilter === 'Empresas') matchesMod = item.ownerType === 'Empresa';
+                return matchesQuery && matchesState && matchesCat && matchesMod;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => {
+                const isDonativo = item.modality === 'Donativo';
+                const expInfo = checkExpiryStatus(item.expiry);
+                return `
+                <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-44 bg-slate-100 overflow-hidden cursor-pointer" onclick="openDetailModal('${item.id}')">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 ${isDonativo ? 'bg-emerald-600' : 'bg-blue-600'} text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full">
+                                ${isDonativo ? 'DONATIVO GRATUITO' : `SOLIDARIO: $${Number(item.price).toFixed(2)}`}
+                            </span>
+                            <span class="absolute top-3 right-3 bg-white/90 text-slate-800 text-[10px] font-bold px-2 py-0.5 rounded-md">📍 ${item.state}</span>
+                            <span class="absolute bottom-2.5 right-2.5 bg-slate-900/80 text-white text-[11px] font-semibold px-2.5 py-0.5 rounded-lg">Stock: ${item.stock}</span>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center justify-between gap-1.5 mb-1.5 flex-wrap">
+                                <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${item.category}</span>
+                                <span class="text-[10px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">Lote: ${item.lot || 'N/A'}</span>
+                                <span class="text-[10px] font-medium ${expInfo.color} px-2 py-0.5 rounded">${expInfo.label}</span>
+                            </div>
+                            <h3 onclick="openDetailModal('${item.id}')" class="font-bold text-slate-900 text-sm sm:text-base cursor-pointer hover:text-emerald-700">${item.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${item.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center gap-2">
+                            <img src="${item.ownerAvatar}" alt="${item.ownerName}" class="w-7 h-7 rounded-full object-cover border border-slate-200">
+                            <p class="text-xs font-semibold text-slate-700 truncate">${item.ownerName}</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openDetailModal('${item.id}')" class="py-2 px-3 rounded-xl text-xs font-bold text-white ${isDonativo ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'}">
+                                ${isDonativo ? 'Solicitar' : 'Adquirir'}
+                            </button>
+                            <button onclick="quickSendToSimulator('${item.id}')" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
+                                + Simular
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function openDetailModal(itemId) {
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+            const isDonativo = item.modality === 'Donativo';
+            document.getElementById('detail-modal-content').innerHTML = `
+                <div class="relative h-52 bg-slate-100">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+                    <button onclick="closeModal('modal-detail')" class="absolute top-3 right-3 bg-slate-900/60 text-white p-2 rounded-full">✕</button>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">${item.category} • 📍 ${item.state}</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">${item.name}</h3>
+                        <p class="text-xs text-slate-600 mt-1">${item.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200">
+                        <img src="${item.ownerAvatar}" alt="Avatar" class="w-10 h-10 rounded-full object-cover">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">${item.ownerName}</p>
+                            <p class="text-[11px] font-mono text-slate-500">Doc/RIF: ${item.ownerDoc}</p>
+                        </div>
+                    </div>
+                    <button onclick="confirmRequestAndWhatsApp('${item.id}')" class="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold rounded-xl shadow-md">
+                        ${isDonativo ? 'Solicitar Donativo por WhatsApp' : `Adquirir ($${Number(item.price).toFixed(2)}) por WhatsApp`}
+                    </button>
+                </div>`;
+            document.getElementById('modal-detail').classList.remove('hidden');
+        }
+
+        function confirmRequestAndWhatsApp(itemId) {
+            let items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const idx = items.findIndex(i => i.id === itemId);
+            if (idx === -1) return;
+            const item = items[idx];
+            if (items[idx].stock > 0) items[idx].stock -= 1;
+            localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+
+            const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+            requests.unshift({
+                id: 'req_' + Date.now(),
+                itemName: item.name,
+                modality: item.modality,
+                total: item.price,
+                ownerName: item.ownerName,
+                state: item.state,
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
+
+            let cleanPhone = item.phone.replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '58' + cleanPhone.substring(1);
+            const msg = encodeURIComponent(`Hola *${item.ownerName}*, te contacto desde *S.I.C.S.S.* (${item.state}). Solicito: *${item.name}*.`);
+
+            closeModal('modal-detail');
+            renderCatalog();
+            renderMyItems();
+            updateStats();
+            updateBarFromCatalog();
+            window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+        }
+
+        // --- Simulador y Torta Reactiva en Tiempo Real ---
+        function initSimulator() {
+            populateSimulatorSelect();
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            if (items.length > 0 && simulatorCart.length === 0) {
+                simulatorCart.push({
+                    id: items[0].id,
+                    name: items[0].name,
+                    unitPrice: Number(items[0].price || 4.50),
+                    qty: 2,
+                    isReal: true
+                });
+            }
+            recalculateSimulator();
+        }
+
+        function populateSimulatorSelect() {
+            const select = document.getElementById('sim-item-select');
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            select.innerHTML = items.filter(i => i.stock > 0).map(i => `
+                <option value="${i.id}">${i.name} (${i.state}) - $${Number(i.price).toFixed(2)} [Stock: ${i.stock}]</option>
+            `).join('');
+        }
+
+        function quickSendToSimulator(itemId) {
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+            const existing = simulatorCart.find(c => c.id === item.id);
+            if (existing) existing.qty += 1;
+            else simulatorCart.push({ id: item.id, name: item.name, unitPrice: Number(item.price), qty: 1, isReal: true });
+            switchTab('simulador');
+            recalculateSimulator();
+        }
+
+        function addItemToSimulator() {
+            const itemId = document.getElementById('sim-item-select').value;
+            const qty = parseInt(document.getElementById('sim-item-qty').value || 1, 10);
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const item = items.find(i => i.id === itemId);
+            if (!item) return;
+            const existing = simulatorCart.find(c => c.id === item.id);
+            if (existing) existing.qty += qty;
+            else simulatorCart.push({ id: item.id, name: item.name, unitPrice: Number(item.price), qty, isReal: true });
+            recalculateSimulator();
+        }
+
+        function addCustomToSimulator() {
+            const name = document.getElementById('sim-custom-name').value.trim();
+            const price = parseFloat(document.getElementById('sim-custom-price').value || 0);
+            if (!name) return;
+            simulatorCart.push({ id: 'custom_' + Date.now(), name: name + ' (Simulado)', unitPrice: price, qty: 1, isReal: false });
+            document.getElementById('sim-custom-name').value = '';
+            document.getElementById('sim-custom-price').value = '';
+            recalculateSimulator();
+        }
+
+        function updateSimQty(index, delta) {
+            simulatorCart[index].qty += delta;
+            if (simulatorCart[index].qty <= 0) simulatorCart.splice(index, 1);
+            recalculateSimulator();
+        }
+
+        function resetSimulator() {
+            simulatorCart = [];
+            document.getElementById('sim-discount-range').value = 15;
+            document.getElementById('sim-market-range').value = 40;
+            recalculateSimulator();
+        }
+
+        function recalculateSimulator() {
+            const discountPct = parseInt(document.getElementById('sim-discount-range').value, 10);
+            const marketMarginPct = parseInt(document.getElementById('sim-market-range').value, 10);
+            document.getElementById('sim-discount-label').textContent = `${discountPct}%`;
+            document.getElementById('sim-market-label').textContent = `+${marketMarginPct}%`;
+
+            const listEl = document.getElementById('sim-cart-list');
+            if (simulatorCart.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">La cesta de simulación está vacía.</p>`;
+            } else {
+                listEl.innerHTML = simulatorCart.map((item, idx) => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-bold text-slate-800 truncate">${item.name}</p>
+                            <p class="text-[11px] text-slate-500">Unitario: $${item.unitPrice.toFixed(2)} • Subtotal: $${(item.unitPrice * item.qty).toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-slate-200">
+                            <button onclick="updateSimQty(${idx}, -1)" class="w-5 h-5 font-bold text-slate-600 hover:text-rose-600">-</button>
+                            <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateSimQty(${idx}, 1)" class="w-5 h-5 font-bold text-slate-600 hover:text-emerald-600">+</button>
+                        </div>
+                    </div>`).join('');
+            }
+
+            const subtotal = simulatorCart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+            const marketRef = subtotal * (1 + marketMarginPct / 100);
+            const subsidyAmount = subtotal * (discountPct / 100);
+            const finalTotal = Math.max(0, subtotal - subsidyAmount);
+            const totalSavings = Math.max(0, marketRef - finalTotal);
+
+            document.getElementById('sim-market-total').textContent = `$${marketRef.toFixed(2)}`;
+            document.getElementById('sim-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('sim-subsidy-amount').textContent = `-$${subsidyAmount.toFixed(2)}`;
+            document.getElementById('sim-final-total').textContent = `$${finalTotal.toFixed(2)}`;
+            document.getElementById('sim-total-savings').textContent = `$${totalSavings.toFixed(2)}`;
+
+            document.getElementById('input-pie-simulado').value = finalTotal.toFixed(2);
+            document.getElementById('input-pie-subsidio').value = subsidyAmount.toFixed(2);
+            document.getElementById('input-pie-ahorro').value = totalSavings.toFixed(2);
+            applyPieValues(finalTotal, subsidyAmount, totalSavings);
+
+            const budget = getActiveUserBudget();
+            const projectedSpent = budget.spent + finalTotal;
+            const pctUsed = Math.min(100, (projectedSpent / budget.limit) * 100);
+            const exceeds = projectedSpent > budget.limit;
+
+            document.getElementById('sim-user-limit-text').textContent = `$${projectedSpent.toFixed(2)} / $${budget.limit.toFixed(2)}`;
+            const bar = document.getElementById('sim-limit-bar');
+            bar.style.width = `${pctUsed}%`;
+            bar.className = `h-full transition-all duration-300 ${exceeds ? 'bg-rose-500' : 'bg-emerald-500'}`;
+
+            const badge = document.getElementById('sim-status-badge');
+            const warning = document.getElementById('sim-limit-warning');
+            const btnReal = document.getElementById('btn-exec-real');
+
+            if (exceeds) {
+                badge.textContent = 'EXCEDE TOPE';
+                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-700';
+                warning.classList.remove('hidden');
+                btnReal.disabled = true;
+                btnReal.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                badge.textContent = 'DENTRO DEL TOPE';
+                badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
+                warning.classList.add('hidden');
+                btnReal.disabled = false;
+                btnReal.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function executeSimulation(applyRealStock) {
+            if (simulatorCart.length === 0) {
+                showToast('Agrega al menos un producto para simular', 'error');
+                return;
+            }
+            const discountPct = parseInt(document.getElementById('sim-discount-range').value, 10);
+            const subtotal = simulatorCart.reduce((acc, item) => acc + (item.unitPrice * item.qty), 0);
+            const finalTotal = Math.max(0, subtotal * (1 - discountPct / 100));
+            const method = document.getElementById('sim-payment-method').value;
+            const totalUnits = simulatorCart.reduce((a, b) => a + b.qty, 0);
+
+            if (applyRealStock) {
+                let items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+                simulatorCart.forEach(simItem => {
+                    if (simItem.isReal) {
+                        const idx = items.findIndex(i => i.id === simItem.id);
+                        if (idx !== -1) items[idx].stock = Math.max(0, items[idx].stock - simItem.qty);
+                    }
+                });
+                localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+
+                if (currentUser) {
+                    currentUser.spent = Number(currentUser.spent || 0) + finalTotal;
+                    localStorage.setItem(STORAGE_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+                    let users = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS) || '[]');
+                    users = users.map(u => u.id === currentUser.id ? currentUser : u);
+                    localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+                }
+            }
+
+            const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+            requests.unshift({
+                id: 'comp_' + Date.now(),
+                itemName: `Simulación (${totalUnits} unid.): ${simulatorCart.map(c => c.name).join(', ')}`,
+                modality: applyRealStock ? `Compra Confirmada (${method})` : `Simulación de Compra (${method})`,
+                total: finalTotal,
+                ownerName: currentUser ? currentUser.name : 'Usuario Simulador',
+                state: 'Red Nacional',
+                date: new Date().toLocaleString()
+            });
+            localStorage.setItem(STORAGE_KEYS.REQUESTS, JSON.stringify(requests));
+
+            renderCatalog();
+            renderMyItems();
+            populateSimulatorSelect();
+            updateStats();
+            updateBarFromCatalog();
+            recalculateSimulator();
+            showToast(`Simulación guardada ($${finalTotal.toFixed(2)}) y torta actualizada.`, 'success');
+        }
+
+        // --- Gráficas: Torta Reactiva y Barras ---
+        function initCharts() {
+            const pieConfig = {
+                type: 'pie',
+                data: {
+                    labels: ['Total Simulado ($)', 'Subsidio ($)', 'Ahorro Mercado ($)'],
+                    datasets: [{
+                        data: [10, 1.5, 5],
+                        backgroundColor: ['#0284c7', '#10b981', '#f59e0b'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 } } } }
+                }
+            };
+
+            pieChartInstance = new Chart(document.getElementById('chart-pie').getContext('2d'), pieConfig);
+            simLivePieInstance = new Chart(document.getElementById('chart-sim-live-pie').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['A Pagar ($)', 'Subsidio ($)', 'Ahorro ($)'],
+                    datasets: [{
+                        data: [10, 1.5, 5],
+                        backgroundColor: ['#0284c7', '#10b981', '#f59e0b'],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right', labels: { font: { family: 'Inter', size: 10 }, boxWidth: 12 } } }
+                }
+            });
+
+            barChartInstance = new Chart(document.getElementById('chart-bar').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Analgésicos', 'Antibióticos', 'Crónicos', 'Pediátricos', 'Insumos'],
+                    datasets: [
+                        { label: 'Stock Disponible', data: [40, 25, 55, 30, 48], backgroundColor: '#10b981', borderRadius: 6 },
+                        { label: 'Meta Nacional', data: [50, 40, 60, 45, 55], backgroundColor: '#cbd5e1', borderRadius: 6 }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom', labels: { font: { family: 'Inter', size: 11 } } } },
+                    scales: { y: { beginAtZero: true, grid: { color: '#f1f5f9' } }, x: { grid: { display: false } } }
+                }
+            });
+
+            updateBarFromCatalog();
+        }
+
+        function applyPieValues(totalSim, subsidy, savings) {
+            const safeTotal = Number(totalSim) || 0;
+            const safeSub = Number(subsidy) || 0;
+            const safeSav = Number(savings) || 0;
+            const fallback = (safeTotal === 0 && safeSub === 0 && safeSav === 0) ? [0.01, 0, 0] : [safeTotal, safeSub, safeSav];
+
+            if (pieChartInstance) {
+                pieChartInstance.data.datasets[0].data = fallback;
+                pieChartInstance.update();
+            }
+            if (simLivePieInstance) {
+                simLivePieInstance.data.datasets[0].data = fallback;
+                simLivePieInstance.update();
+            }
+        }
+
+        function updatePieFromInputs() {
+            const t = parseFloat(document.getElementById('input-pie-simulado').value || 0);
+            const s = parseFloat(document.getElementById('input-pie-subsidio').value || 0);
+            const a = parseFloat(document.getElementById('input-pie-ahorro').value || 0);
+            applyPieValues(t, s, a);
+        }
+
+        function updateBarFromInputs() {
+            if (!barChartInstance) return;
+            const values = [0, 1, 2, 3, 4].map(idx => parseInt(document.getElementById(`bar-cat-${idx}`).value || 0, 10));
+            barChartInstance.data.datasets[0].data = values;
+            barChartInstance.update();
+        }
+
+        function updateBarFromCatalog() {
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const cats = ['Analgésicos', 'Antibióticos', 'Crónicos', 'Pediátricos', 'Insumos Médicos'];
+            cats.forEach((cat, idx) => {
+                const sumCat = items.filter(i => i.category === cat).reduce((a, b) => a + b.stock, 0);
+                document.getElementById(`bar-cat-${idx}`).value = sumCat;
+            });
+            updateBarFromInputs();
+        }
+
+        function syncChartsWithLiveSystem() {
+            recalculateSimulator();
+            updateBarFromCatalog();
+            showToast('Gráficas sincronizadas con el simulador y el inventario', 'info');
+        }
+
+        // --- Inventario, Historial y Navegación ---
+        function renderMyItems() {
+            const container = document.getElementById('my-items-container');
+            if (!currentUser) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center"><p class="text-sm text-slate-600 mb-3">Inicia sesión para gestionar tus publicaciones.</p><button onclick="openAuthModal()" class="bg-emerald-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl">Iniciar Sesión</button></div>`;
+                return;
+            }
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const myItems = items.filter(i => i.ownerId === currentUser.id);
+            if (myItems.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">Aún no tienes publicaciones activas.</div>`;
+                return;
+            }
+            container.innerHTML = myItems.map(item => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover border border-slate-100">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded ${item.modality === 'Donativo' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${item.modality}</span>
+                            <h4 class="font-bold text-slate-800 text-sm mt-1">${item.name}</h4>
+                            <p class="text-[11px] text-slate-500">📍 ${item.state} • Lote: ${item.lot || 'N/A'}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2 bg-slate-100 px-2.5 py-1.5 rounded-xl">
+                            <button onclick="changeItemStock('${item.id}', -1)" class="w-6 h-6 bg-white rounded-lg font-bold">-</button>
+                            <span class="text-sm font-bold w-6 text-center">${item.stock}</span>
+                            <button onclick="changeItemStock('${item.id}', 1)" class="w-6 h-6 bg-white rounded-lg font-bold">+</button>
+                        </div>
+                        <button onclick="deleteItem('${item.id}')" class="p-2 text-rose-500 hover:bg-rose-50 rounded-xl">✕</button>
+                    </div>
+                </div>`).join('');
+        }
+
+        function changeItemStock(itemId, delta) {
+            let items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const idx = items.findIndex(i => i.id === itemId);
+            if (idx === -1) return;
+            items[idx].stock = Math.max(0, items[idx].stock + delta);
+            localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+            renderMyItems();
+            renderCatalog();
+            populateSimulatorSelect();
+            updateStats();
+            updateBarFromCatalog();
+        }
+
+        function deleteItem(itemId) {
+            let items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            items = items.filter(i => i.id !== itemId);
+            localStorage.setItem(STORAGE_KEYS.ITEMS, JSON.stringify(items));
+            renderMyItems();
+            renderCatalog();
+            populateSimulatorSelect();
+            updateStats();
+            updateBarFromCatalog();
+        }
+
+        function renderRequestsHistory() {
+            const container = document.getElementById('requests-container');
+            const requests = JSON.parse(localStorage.getItem(STORAGE_KEYS.REQUESTS) || '[]');
+            if (requests.length === 0) {
+                container.innerHTML = `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">No hay operaciones registradas todavía.</div>`;
+                return;
+            }
+            container.innerHTML = requests.map(req => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-800">${req.itemName}</h4>
+                        <p class="text-xs text-slate-500 mt-0.5">${req.ownerName} • ${req.modality} • ${req.date}</p>
+                    </div>
+                    <span class="text-xs font-extrabold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full">
+                        ${Number(req.total || 0) > 0 ? '$' + Number(req.total).toFixed(2) : 'Solidario'}
+                    </span>
+                </div>`).join('');
+        }
+
+        function switchTab(tabName) {
+            ['catalogo', 'donaciones_varias', 'fondos', 'simulador', 'graficas', 'nosotros', 'publicaciones', 'solicitudes'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition-all';
+            });
+            const activeDesk = document.getElementById(`nav-desk-${tabName}`);
+            if (activeDesk) activeDesk.className = 'nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition-all bg-white text-emerald-700 shadow-2xs';
+
+            document.querySelectorAll('.sub-nav-btn').forEach(btn => {
+                btn.className = 'sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 whitespace-nowrap';
+            });
+            const activeSub = document.getElementById(`nav-sub-${tabName}`);
+            if (activeSub) activeSub.className = 'sub-nav-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-emerald-700 shadow-2xs whitespace-nowrap';
+
+            document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+                btn.classList.remove('text-emerald-600', 'font-semibold');
+                btn.classList.add('text-slate-500');
+            });
+            const activeMob = document.getElementById(`nav-mob-${tabName}`);
+            if (activeMob) {
+                activeMob.classList.remove('text-slate-500');
+                activeMob.classList.add('text-emerald-600', 'font-semibold');
+            }
+
+            if (tabName === 'publicaciones') renderMyItems();
+            if (tabName === 'solicitudes') renderRequestsHistory();
+            if (tabName === 'donaciones_varias') renderVarias();
+            if (tabName === 'fondos') renderFunds();
+            if (tabName === 'simulador') {
+                recalculateSimulator();
+                if (simLivePieInstance) simLivePieInstance.resize();
+            }
+            if (tabName === 'graficas') {
+                recalculateSimulator();
+                if (pieChartInstance) pieChartInstance.resize();
+                if (barChartInstance) barChartInstance.resize();
+            }
+        }
+
+        function updateStats() {
+            const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.ITEMS) || '[]');
+            const varias = JSON.parse(localStorage.getItem(STORAGE_KEYS.VARIAS) || '[]');
+            const funds = JSON.parse(localStorage.getItem(STORAGE_KEYS.FUNDS) || '[]');
+            const activeItems = items.filter(i => i.stock > 0 && !checkExpiryStatus(i.expiry).expired);
+            const donativos = activeItems.filter(i => i.modality === 'Donativo');
+            const totalVarias = varias.reduce((acc, v) => acc + (v.qty > 0 ? 1 : 0), 0);
+            const totalFunds = funds.reduce((acc, f) => acc + Number(f.raised || 0), 0);
+
+            document.getElementById('stat-total').textContent = activeItems.length;
+            document.getElementById('stat-donativos').textContent = donativos.length;
+            document.getElementById('stat-varios').textContent = totalVarias;
+            document.getElementById('stat-fondos').textContent = `$${totalFunds.toFixed(0)}`;
+
+            const budget = getActiveUserBudget();
+            const remaining = Math.max(0, budget.limit - budget.spent);
+            document.getElementById('stat-tope').textContent = `$${remaining.toFixed(2)}`;
+            document.getElementById('stat-gasto-sub').textContent = `Consumido: $${budget.spent.toFixed(2)} / $${budget.limit.toFixed(2)}`;
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
