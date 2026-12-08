@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SaludSolidaria | Compra, Donativos, Simulación y Tope (MVC)</title>
+  <title>S.I.C.S.S. / SaludSolidaria | Compra, Donativos, Simulación y Tope (MVC)</title>
   <style>
     :root {
       --primary: #0b6e99;
@@ -29,7 +29,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
     .ion-header {
@@ -49,19 +49,19 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      gap: 10px;
+      gap: 8px;
       max-width: 980px;
       margin: 0 auto;
     }
 
     .ion-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       margin: 0;
     }
 
     .sub-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       background: rgba(255, 255, 255, 0.18);
       padding: 4px 9px;
       border-radius: 999px;
@@ -120,6 +120,27 @@
       margin-bottom: 14px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
+    }
+
+    .donor-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+      color: #14532d;
+    }
+
+    .info-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+      line-height: 1.45;
     }
 
     .card-header-flex {
@@ -188,17 +209,17 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
+      text-decoration: none;
     }
 
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-success { background: var(--success); color: #fff; }
     .btn-purple { background: var(--purple); color: #fff; }
-    .btn-warning { background: var(--warning); color: #fff; }
     .btn-outline-primary { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
     .btn-outline-success { background: transparent; color: var(--success); border: 1.5px solid var(--success); }
     .btn-outline-muted { background: transparent; color: #4b5563; border: 1px solid #d1d5db; }
-    .btn-light-ghost { background: rgba(255, 255, 255, 0.18); color: #fff; padding: 7px 11px; font-size: 0.8rem; }
+    .btn-light-ghost { background: rgba(255, 255, 255, 0.18); color: #fff; padding: 7px 10px; font-size: 0.78rem; }
     .btn-block { width: 100%; }
     .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
 
@@ -273,7 +294,6 @@
       display: block;
     }
 
-    /* TabBar de 5 pestañas estilo Ionic */
     .ion-tab-bar {
       position: fixed;
       bottom: 0;
@@ -336,7 +356,7 @@
       background: #fff;
       border-radius: var(--radius);
       width: 100%;
-      max-width: 520px;
+      max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 18px;
@@ -374,57 +394,154 @@
   <div id="toast" class="toast"></div>
   <div id="app"></div>
 
-  <!-- Modal para registrar nuevo producto de salud o donativo -->
+  <!-- Modal Ficha del Proyecto (Nombre, Alcance, Público Objetivo, MVC y Normas ISO) -->
+  <div id="modal-proyecto" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header-flex" style="margin-bottom: 10px;">
+        <h3 style="margin: 0;">Ficha Técnica del Proyecto</h3>
+        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalProyecto()">Cerrar</button>
+      </div>
+
+      <div class="info-box">
+        <div><strong>Nombre del proyecto:</strong> S.I.C.S.S. — Sistema Integrado de Comercialización, Donativos y Trazabilidad de Insumos de Salud (<em>SaludSolidaria</em>).</div>
+        <div style="margin-top:4px;"><strong>Arquitectura y estándares:</strong> Patrón MVC (Modelo-Vista-Controlador), estilo híbrido Ionic, alineado con ISO 42010, ISO 27001, ISO 25010 y ISO 12207.</div>
+      </div>
+
+      <h4 style="margin: 10px 0 6px;">Alcance del Sistema</h4>
+      <ul style="margin: 0 0 12px; padding-left: 18px; font-size: 0.88rem; line-height: 1.45;">
+        <li>Gestión de catálogo de insumos de salud (venta y donativos) con control de lote, stock y bloqueo automático de productos vencidos.</li>
+        <li>Carrito y checkout con aportes solidarios, validación de método de pago (tarjeta/PayPal), simulación de error de pago y comprobantes.</li>
+        <li>Contacto directo del donante (cédula, teléfono y contacto adicional) y registro de solicitudes de donativos.</li>
+        <li>Ingreso y registro de usuarios con clave, rol y tope máximo de gasto/aporte.</li>
+        <li>Módulo independiente de simulación de compras/donativos con gráfica en tiempo real y métricas.</li>
+        <li><strong>Fuera del alcance:</strong> Citas médicas, recetas o diagnósticos clínicos y cobros bancarios reales en producción.</li>
+      </ul>
+
+      <h4 style="margin: 10px 0 6px;">A Quién Va Dirigido</h4>
+      <ul style="margin: 0; padding-left: 18px; font-size: 0.88rem; line-height: 1.45;">
+        <li><strong>Compradores y ciudadanos:</strong> Adquieren insumos de salud y aportan al fondo solidario respetando su tope.</li>
+        <li><strong>Donantes y aliados de salud:</strong> Publican insumos y comparten su contacto para coordinar entregas.</li>
+        <li><strong>Solicitantes y centros comunitarios:</strong> Solicitan insumos donados y contactan directamente al donante.</li>
+        <li><strong>Administradores / moderadores:</strong> Supervisan inventario, comprobantes y reglas del sistema.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Modal para registrar nuevo producto de salud o donativo con datos del donante -->
   <div id="modal-publicar" class="modal-backdrop">
     <div class="modal-box">
       <div class="card-header-flex" style="margin-bottom: 12px;">
         <h3 style="margin: 0;">Registrar Insumo o Donativo</h3>
-        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModal()">Cerrar</button>
+        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalPublicar()">Cerrar</button>
       </div>
       <form onsubmit="controlador.guardarNuevoProducto(event)">
         <div class="form-group">
           <label>Nombre del producto de salud *</label>
           <input id="pub-nombre" class="form-control" placeholder="Ej. Termómetro infrarrojo" required />
         </div>
-        <div class="form-group">
-          <label>Categoría</label>
-          <select id="pub-categoria" class="form-control">
-            <option value="Botiquines">Botiquines</option>
-            <option value="Diagnóstico">Diagnóstico</option>
-            <option value="Higiene y Cuidado">Higiene y Cuidado</option>
-            <option value="Suplementos">Suplementos</option>
-            <option value="Insumos Médicos">Insumos Médicos</option>
-          </select>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Categoría</label>
+            <select id="pub-categoria" class="form-control">
+              <option value="Botiquines">Botiquines</option>
+              <option value="Diagnóstico">Diagnóstico</option>
+              <option value="Higiene y Cuidado">Higiene y Cuidado</option>
+              <option value="Suplementos">Suplementos</option>
+              <option value="Insumos Médicos">Insumos Médicos</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Modalidad</label>
+            <select id="pub-modalidad" class="form-control" onchange="controlador.togglePrecioInput()">
+              <option value="ambos">Venta y Donativo</option>
+              <option value="venta">Solo Venta</option>
+              <option value="donativo">Solo Donativo</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group" id="grupo-precio">
+            <label>Precio unitario (USD)</label>
+            <input id="pub-precio" type="number" step="0.01" min="0" value="15.00" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label>Cantidad / Stock *</label>
+            <input id="pub-stock" type="number" min="1" value="10" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Código de lote *</label>
+            <input id="pub-lote" value="LOT-SALUD-2026" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label>Fecha de vencimiento *</label>
+            <input id="pub-vencimiento" type="date" class="form-control" required />
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+        <div class="subtitle" style="font-weight:700; color:var(--success); margin-bottom:8px;">
+          Datos de contacto del donante / aliado (para que el solicitante lo contacte)
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Cédula del donante *</label>
+            <input id="pub-cedula" class="form-control" placeholder="Ej. V-24.567.890" required />
+          </div>
+          <div class="form-group">
+            <label>Teléfono del donante *</label>
+            <input id="pub-telefono" class="form-control" placeholder="Ej. +58 412-555-0192" required />
+          </div>
         </div>
         <div class="form-group">
-          <label>Modalidad</label>
-          <select id="pub-modalidad" class="form-control" onchange="controlador.togglePrecioInput()">
-            <option value="ambos">Venta y Donativo</option>
-            <option value="venta">Solo Venta</option>
-            <option value="donativo">Solo Donativo</option>
-          </select>
+          <label>Contacto alternativo (WhatsApp / correo / horario)</label>
+          <input id="pub-contacto-extra" class="form-control" placeholder="Ej. WhatsApp disponible de 8am a 6pm" />
         </div>
-        <div class="form-group" id="grupo-precio">
-          <label>Precio unitario (USD)</label>
-          <input id="pub-precio" type="number" step="0.01" min="0" value="15.00" class="form-control" />
-        </div>
-        <div class="form-group">
-          <label>Cantidad / Stock *</label>
-          <input id="pub-stock" type="number" min="1" value="10" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label>Código de lote *</label>
-          <input id="pub-lote" value="LOT-SALUD-2026" class="form-control" required />
-        </div>
-        <div class="form-group">
-          <label>Fecha de vencimiento *</label>
-          <input id="pub-vencimiento" type="date" class="form-control" required />
-        </div>
+
         <div class="form-group">
           <label>Descripción</label>
-          <input id="pub-desc" class="form-control" placeholder="Condiciones de uso o donación" />
+          <input id="pub-desc" class="form-control" placeholder="Condiciones de uso o entrega" />
         </div>
         <button type="submit" class="btn btn-success btn-block">Guardar y verificar en inventario</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal para que el solicitante solicite un donativo y vea/contacte al donante -->
+  <div id="modal-solicitar" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="card-header-flex" style="margin-bottom: 10px;">
+        <h3 style="margin: 0;">Solicitar Donativo y Contactar Donante</h3>
+        <button class="btn btn-outline-muted btn-sm" onclick="controlador.cerrarModalSolicitar()">Cerrar</button>
+      </div>
+      <div id="info-donante-modal" class="donor-box"></div>
+      <form onsubmit="controlador.confirmarSolicitudDonativo(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tu nombre (solicitante) *</label>
+            <input id="sol-nombre" class="form-control" placeholder="Ej. Laura Rodríguez" required />
+          </div>
+          <div class="form-group">
+            <label>Tu cédula *</label>
+            <input id="sol-cedula" class="form-control" placeholder="Ej. V-27.123.456" required />
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tu teléfono de contacto *</label>
+            <input id="sol-telefono" class="form-control" placeholder="Ej. +58 414-000-1122" required />
+          </div>
+          <div class="form-group">
+            <label>Cantidad solicitada *</label>
+            <input id="sol-cantidad" type="number" min="1" value="1" class="form-control" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Motivo o necesidad de salud *</label>
+          <input id="sol-motivo" class="form-control" placeholder="Ej. Atención en casa o centro comunitario" required />
+        </div>
+        <button type="submit" class="btn btn-success btn-block">Enviar solicitud y habilitar contacto</button>
       </form>
     </div>
   </div>
@@ -455,9 +572,6 @@
   </nav>
 
   <script>
-    /* =========================================================
-       1. CAPA MODELO (MODEL): Entidades y Reglas de Negocio
-       ========================================================= */
     class ModeloSalud {
       static fechaFutura(dias) {
         const d = new Date();
@@ -515,19 +629,16 @@
       }
     }
 
-    /* =========================================================
-       2. CAPA CONTROLADOR (CONTROLLER): Lógica, Simulación y Tope
-       ========================================================= */
     class ControladorSalud {
       constructor() {
-        this.STORAGE_KEY = "salud_solidaria_html_v2";
+        this.STORAGE_KEY = "salud_solidaria_html_v4";
         this.tabActual = "catalogo";
         this.filtroModalidad = "todos";
         this.busqueda = "";
         this.beneficiarioSeleccionado = "Ambulatorio Comunitario Los Robles";
-        this.modoAuth = "login"; // "login" o "registro"
+        this.modoAuth = "login";
+        this.productoSolicitarId = null;
 
-        // Estado de simulación interactiva
         this.simProductoId = 1;
         this.simCantidad = 2;
         this.simModo = "compra";
@@ -544,6 +655,9 @@
           nombre: "Valeria Méndez",
           email: "valeria@saludsolidaria.org",
           clave: "1234",
+          cedula: "V-24.810.332",
+          telefono: "+58 412-555-0192",
+          contactoExtra: "WhatsApp disponible de 8:00 am a 5:00 pm",
           tope: 150.0,
           gastoAcumulado: 0.0,
           rol: "usuario"
@@ -558,6 +672,9 @@
               nombre: "Mateo Silva",
               email: "mateo@saludsolidaria.org",
               clave: "abcd",
+              cedula: "V-19.442.901",
+              telefono: "+58 414-555-0148",
+              contactoExtra: "Coordinación clínica / WhatsApp",
               tope: 250.0,
               gastoAcumulado: 0.0,
               rol: "proveedor"
@@ -576,6 +693,9 @@
               lote: "LOT-BOT-2026-A1",
               fechaVencimiento: ModeloSalud.fechaFutura(320),
               proveedorNombre: "BioSalud Aliados",
+              donanteCedula: "J-40123987-1",
+              donanteTelefono: "+58 412-780-4411",
+              donanteContactoExtra: "WhatsApp / Entrega en sede comunitaria",
               emoji: "🩹"
             },
             {
@@ -590,6 +710,9 @@
               lote: "LOT-TEN-2026-B4",
               fechaVencimiento: ModeloSalud.fechaFutura(600),
               proveedorNombre: "MedEquip Proveedores",
+              donanteCedula: "J-30987654-0",
+              donanteTelefono: "+58 424-612-8890",
+              donanteContactoExtra: "Ventas y soporte técnico",
               emoji: "🩺"
             },
             {
@@ -604,6 +727,9 @@
               lote: "LOT-HIG-2026-C9",
               fechaVencimiento: ModeloSalud.fechaFutura(180),
               proveedorNombre: "Fundación VidaSana",
+              donanteCedula: "V-18.902.115",
+              donanteTelefono: "+58 416-339-7720",
+              donanteContactoExtra: "Disponible vía llamada o WhatsApp",
               emoji: "🧼"
             },
             {
@@ -618,13 +744,16 @@
               lote: "LOT-SRO-2026-D2",
               fechaVencimiento: ModeloSalud.fechaFutura(30),
               proveedorNombre: "Clínica Solidaria Central",
+              donanteCedula: "V-22.309.764",
+              donanteTelefono: "+58 412-901-3345",
+              donanteContactoExtra: "Entrega directa previa coordinación",
               emoji: "💧"
             }
           ],
+          solicitudesDonativos: [],
           carrito: [],
           aporteSolidarioExtra: 0,
           facturas: [],
-          // Listado de simulaciones para el apartado independiente de simulación y gráfica
           simulaciones: [
             {
               id: "SIM-101",
@@ -679,7 +808,7 @@
         clearTimeout(this._toastTimer);
         this._toastTimer = setTimeout(() => {
           el.className = "toast";
-        }, 2900);
+        }, 3000);
       }
 
       cambiarTab(tab) {
@@ -694,12 +823,33 @@
         this.render();
       }
 
-      /* ---------------- Autenticación con Clave y Tope ---------------- */
+      abrirModalProyecto() {
+        document.getElementById("modal-proyecto").classList.add("open");
+      }
+
+      cerrarModalProyecto() {
+        document.getElementById("modal-proyecto").classList.remove("open");
+      }
+
+      copiarTexto(texto, etiqueta = "Contacto") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(
+            () => this.mostrarToast(`${etiqueta} copiado al portapapeles.`, "success"),
+            () => this.mostrarToast(`${etiqueta}: ${texto}`, "primary")
+          );
+        } else {
+          this.mostrarToast(`${etiqueta}: ${texto}`, "primary");
+        }
+      }
+
       registrarUsuario(event) {
         event.preventDefault();
         const nombre = document.getElementById("reg-nombre").value.trim();
         const email = document.getElementById("reg-email").value.trim().toLowerCase();
         const clave = document.getElementById("reg-clave").value;
+        const cedula = document.getElementById("reg-cedula").value.trim();
+        const telefono = document.getElementById("reg-telefono").value.trim();
+        const contactoExtra = document.getElementById("reg-contacto-extra").value.trim();
         const tope = Math.max(1, parseFloat(document.getElementById("reg-tope").value) || 100);
         const rol = document.getElementById("reg-rol").value;
 
@@ -719,6 +869,9 @@
           nombre,
           email,
           clave,
+          cedula: cedula || "No registrada",
+          telefono: telefono || "No registrado",
+          contactoExtra: contactoExtra || "Contacto directo por plataforma",
           tope,
           gastoAcumulado: 0,
           rol
@@ -774,16 +927,20 @@
         }
       }
 
-      /* ---------------- Catálogo y Publicación ---------------- */
-      abrirModal() {
+      abrirModalPublicar(modalidadPorDefecto = "ambos") {
         const vencInput = document.getElementById("pub-vencimiento");
         if (vencInput && !vencInput.value) {
           vencInput.value = ModeloSalud.fechaFutura(180);
         }
+        document.getElementById("pub-modalidad").value = modalidadPorDefecto;
+        document.getElementById("pub-cedula").value = this.estado.usuario.cedula || "";
+        document.getElementById("pub-telefono").value = this.estado.usuario.telefono || "";
+        document.getElementById("pub-contacto-extra").value = this.estado.usuario.contactoExtra || "";
+        this.togglePrecioInput();
         document.getElementById("modal-publicar").classList.add("open");
       }
 
-      cerrarModal() {
+      cerrarModalPublicar() {
         document.getElementById("modal-publicar").classList.remove("open");
       }
 
@@ -801,6 +958,10 @@
         const stock = parseInt(document.getElementById("pub-stock").value, 10) || 1;
         const lote = document.getElementById("pub-lote").value.trim().toUpperCase();
         const fechaVencimiento = document.getElementById("pub-vencimiento").value;
+        const donanteCedula = document.getElementById("pub-cedula").value.trim();
+        const donanteTelefono = document.getElementById("pub-telefono").value.trim();
+        const donanteContactoExtra =
+          document.getElementById("pub-contacto-extra").value.trim() || "Contacto directo disponible";
         const descripcion =
           document.getElementById("pub-desc").value.trim() ||
           "Insumo de salud verificado para venta o donación solidaria.";
@@ -823,18 +984,91 @@
           lote,
           fechaVencimiento,
           proveedorNombre: this.estado.usuario.nombre,
-          emoji: "🏥"
+          donanteCedula,
+          donanteTelefono,
+          donanteContactoExtra,
+          emoji: modalidad === "donativo" ? "💚" : "🏥"
         });
 
         this.guardarEstado();
-        this.cerrarModal();
+        this.cerrarModalPublicar();
         document.getElementById("pub-nombre").value = "";
         document.getElementById("pub-desc").value = "";
-        this.mostrarToast(`Insumo "${nombre}" registrado en inventario.`, "success");
+        this.mostrarToast(`Insumo "${nombre}" publicado con contacto del donante.`, "success");
         this.render();
       }
 
-      /* ---------------- Carrito y Checkout con Validación de Tope ---------------- */
+      abrirModalSolicitar(productoId) {
+        const prod = this.estado.productos.find((p) => p.id === productoId);
+        if (!prod) return;
+
+        this.productoSolicitarId = productoId;
+        document.getElementById("info-donante-modal").innerHTML = `
+          <div><strong>Donante / Aliado:</strong> ${prod.proveedorNombre}</div>
+          <div><strong>Cédula:</strong> ${prod.donanteCedula || "No especificada"} · <strong>Teléfono:</strong> ${prod.donanteTelefono || "No especificado"}</div>
+          <div><strong>Contacto adicional:</strong> ${prod.donanteContactoExtra || "Coordinación directa"}</div>
+          <div style="margin-top:4px;"><strong>Insumo:</strong> ${prod.nombre} (Stock: ${prod.stock})</div>
+        `;
+
+        document.getElementById("sol-nombre").value = this.estado.usuario.nombre || "";
+        document.getElementById("sol-cedula").value = this.estado.usuario.cedula || "";
+        document.getElementById("sol-telefono").value = this.estado.usuario.telefono || "";
+        document.getElementById("sol-cantidad").max = String(prod.stock);
+        document.getElementById("sol-cantidad").value = "1";
+        document.getElementById("sol-motivo").value = "";
+        document.getElementById("modal-solicitar").classList.add("open");
+      }
+
+      cerrarModalSolicitar() {
+        this.productoSolicitarId = null;
+        document.getElementById("modal-solicitar").classList.remove("open");
+      }
+
+      confirmarSolicitudDonativo(event) {
+        event.preventDefault();
+        const prod = this.estado.productos.find((p) => p.id === this.productoSolicitarId);
+        if (!prod) return;
+
+        const solicitanteNombre = document.getElementById("sol-nombre").value.trim();
+        const solicitanteCedula = document.getElementById("sol-cedula").value.trim();
+        const solicitanteTelefono = document.getElementById("sol-telefono").value.trim();
+        const cantidad = Math.max(1, parseInt(document.getElementById("sol-cantidad").value, 10) || 1);
+        const motivo = document.getElementById("sol-motivo").value.trim();
+
+        const check = ModeloSalud.verificarStock(prod, cantidad);
+        if (!check.ok) {
+          this.mostrarToast(check.motivo, "danger");
+          return;
+        }
+
+        prod.stock = Math.max(0, prod.stock - cantidad);
+
+        this.estado.solicitudesDonativos.unshift({
+          id: "SOL-" + Date.now().toString().slice(-5),
+          fecha: new Date().toLocaleString("es-VE"),
+          productoNombre: prod.nombre,
+          lote: prod.lote,
+          cantidad,
+          motivo,
+          solicitanteNombre,
+          solicitanteCedula,
+          solicitanteTelefono,
+          donanteNombre: prod.proveedorNombre,
+          donanteCedula: prod.donanteCedula,
+          donanteTelefono: prod.donanteTelefono,
+          donanteContactoExtra: prod.donanteContactoExtra,
+          estado: "contacto_habilitado"
+        });
+
+        this.guardarEstado();
+        this.cerrarModalSolicitar();
+        this.mostrarToast(
+          `Solicitud registrada. Ya puedes contactar a ${prod.proveedorNombre} (${prod.donanteTelefono}).`,
+          "success"
+        );
+        this.render();
+      }
+
       agregarAlCarrito(productoId, modoLinea = "compra", destino = null) {
         const prod = this.estado.productos.find((p) => p.id === productoId);
         if (!prod) return;
@@ -925,7 +1159,6 @@
           return;
         }
 
-        // Validar tope del usuario activo
         const proyectado = this.estado.usuario.gastoAcumulado + total;
         if (total > 0 && proyectado > this.estado.usuario.tope) {
           this.mostrarToast(
@@ -1030,7 +1263,6 @@
         this.cambiarTab("simulacion");
       }
 
-      /* ---------------- Apartado de Simulación de Compra y Gráfica ---------------- */
       ejecutarSimulacionManual(event) {
         event.preventDefault();
         const prod = this.estado.productos.find((p) => p.id === Number(this.simProductoId)) || this.estado.productos[0];
@@ -1122,7 +1354,6 @@
       }
 
       obtenerMetricasGlobales() {
-        // 1. Personas que compraron (de simulaciones tipo compra + facturas confirmadas de compra/mixta)
         const compradoresSet = new Set();
         this.estado.simulaciones.forEach((s) => {
           if (s.modo === "compra") compradoresSet.add(s.comprador.toLowerCase());
@@ -1133,10 +1364,12 @@
           }
         });
 
-        // 2. Total de donativos (unidades donadas en simulación + carrito/facturas + aportes)
         let unidadesDonadas = 0;
         this.estado.simulaciones.forEach((s) => {
           if (s.modo === "donativo") unidadesDonadas += s.cantidad;
+        });
+        this.estado.solicitudesDonativos.forEach((sol) => {
+          unidadesDonadas += sol.cantidad;
         });
         this.estado.facturas.forEach((f) => {
           if (f.estado === "confirmada") {
@@ -1147,12 +1380,10 @@
           }
         });
 
-        // 3. Total de insumos (stock vigente disponible en inventario)
         const totalInsumosStock = this.estado.productos
           .filter((p) => !ModeloSalud.estaVencido(p.fechaVencimiento))
           .reduce((acc, p) => acc + p.stock, 0);
 
-        // 4. Total de insumos simulados/movidos
         const insumosSimulados = this.estado.simulaciones.reduce((acc, s) => acc + s.cantidad, 0);
 
         return {
@@ -1193,7 +1424,6 @@
         const slotW = w / barras.length;
         const barW = Math.min(64, slotW * 0.46);
 
-        // Línea base
         ctx.strokeStyle = "#cbd5e1";
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -1206,19 +1436,16 @@
           const x = idx * slotW + (slotW - barW) / 2;
           const y = h - paddingBottom - barH;
 
-          // Barra redondeada superior
           ctx.fillStyle = b.color;
           ctx.beginPath();
           ctx.roundRect(x, y, barW, Math.max(4, barH), [8, 8, 0, 0]);
           ctx.fill();
 
-          // Valor encima
           ctx.fillStyle = "#111827";
           ctx.font = "bold 13px sans-serif";
           ctx.textAlign = "center";
           ctx.fillText(String(b.valor), x + barW / 2, y - 7);
 
-          // Etiqueta abajo
           ctx.fillStyle = "#4b5563";
           ctx.font = "600 11px sans-serif";
           ctx.fillText(b.etiqueta, x + barW / 2, h - 16);
@@ -1243,9 +1470,6 @@
         this.render();
       }
 
-      /* =======================================================
-         3. CAPA VISTA (VIEW): Renderizado de Pestañas
-         ======================================================= */
       render() {
         const badge = document.getElementById("badge-carrito");
         const totalItems = this.estado.carrito.reduce((s, i) => s + i.cantidad, 0);
@@ -1274,13 +1498,38 @@
               <div>
                 <strong>👤 ${u.nombre}</strong> <span class="badge badge-primary">${u.rol}</span>
                 <div class="subtitle" style="margin-top:2px;">
+                  Cédula: <strong>${u.cedula || "—"}</strong> · Tel: <strong>${u.telefono || "—"}</strong><br/>
                   Tope: <strong>$${u.tope.toFixed(2)}</strong> · Usado: <strong>$${u.gastoAcumulado.toFixed(2)}</strong> · Disponible: <strong>$${Math.max(0, u.tope - u.gastoAcumulado).toFixed(2)}</strong>
                 </div>
               </div>
-              <button class="btn btn-outline-primary btn-sm" onclick="controlador.cambiarTab('actividad')">Gestionar tope</button>
+              <button class="btn btn-outline-primary btn-sm" onclick="controlador.cambiarTab('actividad')">Ingreso / Tope</button>
             </div>
             <div class="progress-bar-wrap">
               <div class="progress-bar-fill ${cls}" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      contactoDonanteHtml(prod) {
+        const telLimpio = (prod.donanteTelefono || "").replace(/[^0-9+]/g, "");
+        const resumenCopia = `Donante: ${prod.proveedorNombre} | Cédula: ${prod.donanteCedula || "N/A"} | Tel: ${prod.donanteTelefono || "N/A"} | Extra: ${prod.donanteContactoExtra || ""}`;
+        return `
+          <div class="donor-box">
+            <div class="actions-row">
+              <div>
+                <strong>Contacto del donante:</strong> ${prod.proveedorNombre}<br/>
+                Cédula: <strong>${prod.donanteCedula || "No registrada"}</strong> · Teléfono: <strong>${prod.donanteTelefono || "No registrado"}</strong><br/>
+                <span class="subtitle" style="color:#166534; margin:0;">${prod.donanteContactoExtra || "Disponible para contacto directo"}</span>
+              </div>
+              <div class="btn-group">
+                ${
+                  telLimpio
+                    ? `<a class="btn btn-outline-success btn-sm" href="tel:${telLimpio}">📞 Llamar</a>`
+                    : ""
+                }
+                <button class="btn btn-outline-success btn-sm" onclick="controlador.copiarTexto('${resumenCopia.replace(/'/g, "\\'")}', 'Contacto del donante')">📋 Copiar</button>
+              </div>
             </div>
           </div>
         `;
@@ -1292,7 +1541,8 @@
           const matchTexto =
             p.nombre.toLowerCase().includes(texto) ||
             p.categoria.toLowerCase().includes(texto) ||
-            p.lote.toLowerCase().includes(texto);
+            p.lote.toLowerCase().includes(texto) ||
+            p.proveedorNombre.toLowerCase().includes(texto);
           if (!matchTexto) return false;
           if (this.filtroModalidad === "venta") return p.modalidad === "venta" || p.modalidad === "ambos";
           if (this.filtroModalidad === "donativo") return p.esDonativo || p.modalidad === "donativo";
@@ -1322,8 +1572,11 @@
                     Vence: ${p.fechaVencimiento} (${vencido ? "Bloqueado" : `${dias} días`})
                   </span>
                   <span>·</span>
-                  <span>Aliado: ${p.proveedorNombre}</span>
+                  <span>Aliado/Donante: ${p.proveedorNombre}</span>
                 </div>
+
+                ${p.esDonativo ? this.contactoDonanteHtml(p) : ""}
+
                 <div class="actions-row">
                   <div>
                     ${
@@ -1340,7 +1593,7 @@
                     }
                     ${
                       p.esDonativo
-                        ? `<button class="btn btn-outline-success btn-sm" ${bloqueado ? "disabled" : ""} onclick="controlador.agregarAlCarrito(${p.id}, 'donacion_unidad')">💚 Donar</button>`
+                        ? `<button class="btn btn-success btn-sm" ${bloqueado ? "disabled" : ""} onclick="controlador.abrirModalSolicitar(${p.id})">🤝 Solicitar / Contactar</button>`
                         : ""
                     }
                   </div>
@@ -1353,14 +1606,17 @@
         return `
           <header class="ion-header">
             <div class="ion-toolbar">
-              <h1 class="ion-title">SaludSolidaria — Catálogo</h1>
-              <button class="btn btn-light-ghost" onclick="controlador.abrirModal()">+ Publicar</button>
+              <h1 class="ion-title">S.I.C.S.S. / SaludSolidaria</h1>
+              <div class="btn-group">
+                <button class="btn btn-light-ghost" onclick="controlador.abrirModalProyecto()">📘 Alcance</button>
+                <button class="btn btn-light-ghost" onclick="controlador.abrirModalPublicar('ambos')">+ Publicar</button>
+              </div>
             </div>
             <div class="search-bar-wrap">
               <div class="search-inner">
                 <input
                   class="search-input"
-                  placeholder="Buscar producto de salud, categoría o lote..."
+                  placeholder="Buscar producto, donante, categoría o lote..."
                   value="${this.busqueda}"
                   oninput="controlador.busqueda = this.value; controlador.render()"
                 />
@@ -1387,7 +1643,8 @@
         return `
           <header class="ion-header success-header">
             <div class="ion-toolbar">
-              <h1 class="ion-title">Red de Donativos de Salud</h1>
+              <h1 class="ion-title">Red de Donativos y Contacto Directo</h1>
+              <button class="btn btn-light-ghost" onclick="controlador.abrirModalPublicar('donativo')">+ Donar Insumo</button>
             </div>
           </header>
           <main class="container">
@@ -1418,26 +1675,65 @@
                 const bloqueado = vencido || p.stock <= 0;
                 return `
                   <div class="card">
-                    <h3 class="card-title">${p.emoji} ${p.nombre}</h3>
+                    <div class="card-header-flex">
+                      <h3 class="card-title">${p.emoji} ${p.nombre}</h3>
+                      <span class="badge ${vencido ? "badge-danger" : "badge-success"}">
+                        ${vencido ? "Vencido" : `Stock: ${p.stock}`}
+                      </span>
+                    </div>
                     <p class="desc">${p.descripcion}</p>
                     <div class="meta-line">
                       <span>Lote: <strong>${p.lote}</strong></span>
                       <span>·</span>
                       <span>Vence: <strong>${p.fechaVencimiento}</strong></span>
-                      <span>·</span>
-                      <span>Stock: <strong>${p.stock}</strong></span>
                     </div>
-                    <button
-                      class="btn btn-success btn-block"
-                      ${bloqueado ? "disabled" : ""}
-                      onclick="controlador.agregarAlCarrito(${p.id}, 'donacion_unidad', controlador.beneficiarioSeleccionado)"
-                    >
-                      ${vencido ? "Lote vencido (bloqueado)" : "💚 Donar 1 unidad al destino seleccionado"}
-                    </button>
+                    ${this.contactoDonanteHtml(p)}
+                    <div class="btn-group">
+                      <button
+                        class="btn btn-success"
+                        style="flex:1;"
+                        ${bloqueado ? "disabled" : ""}
+                        onclick="controlador.abrirModalSolicitar(${p.id})"
+                      >
+                        ${vencido ? "Lote vencido (bloqueado)" : "🤝 Solicitar este donativo y ver contacto"}
+                      </button>
+                      <button
+                        class="btn btn-outline-success"
+                        ${bloqueado ? "disabled" : ""}
+                        onclick="controlador.agregarAlCarrito(${p.id}, 'donacion_unidad', controlador.beneficiarioSeleccionado)"
+                      >
+                        + Bolsa
+                      </button>
+                    </div>
                   </div>
                 `;
               })
               .join("")}
+
+            <div class="card">
+              <h3 class="card-title">Solicitudes de Donativos y Contactos Habilitados (${this.estado.solicitudesDonativos.length})</h3>
+              ${
+                this.estado.solicitudesDonativos.length === 0
+                  ? `<p class="desc">Aún no se han realizado solicitudes de donativos.</p>`
+                  : this.estado.solicitudesDonativos
+                      .map(
+                        (s) => `
+                    <div class="list-row">
+                      <div>
+                        <strong>${s.id}</strong> · <span class="subtitle">${s.fecha}</span>
+                        <div style="font-size:0.9rem;"><strong>${s.cantidad}x ${s.productoNombre}</strong></div>
+                        <div class="subtitle">Solicitante: ${s.solicitanteNombre} (${s.solicitanteCedula} · ${s.solicitanteTelefono}) — Motivo: ${s.motivo}</div>
+                        <div style="font-size:0.84rem; color:#166534; margin-top:3px;">
+                          Donante: <strong>${s.donanteNombre}</strong> · Cédula: <strong>${s.donanteCedula || "—"}</strong> · Tel: <strong>${s.donanteTelefono || "—"}</strong> (${s.donanteContactoExtra || ""})
+                        </div>
+                      </div>
+                      <span class="badge badge-success">Contactable</span>
+                    </div>
+                  `
+                      )
+                      .join("")
+              }
+            </div>
           </main>
         `;
       }
@@ -1712,7 +2008,7 @@
                 </form>
               `
                   : `
-                <h3 class="card-title">Registro de Nuevo Usuario (Clave + Tope)</h3>
+                <h3 class="card-title">Registro de Nuevo Usuario (Clave + Tope + Contacto)</h3>
                 <form onsubmit="controlador.registrarUsuario(event)">
                   <div class="form-grid">
                     <div class="form-group">
@@ -1726,6 +2022,18 @@
                     <div class="form-group">
                       <label>Clave de acceso *</label>
                       <input id="reg-clave" type="password" class="form-control" placeholder="Mínimo 3 caracteres" required />
+                    </div>
+                    <div class="form-group">
+                      <label>Cédula</label>
+                      <input id="reg-cedula" class="form-control" placeholder="Ej. V-25.111.222" />
+                    </div>
+                    <div class="form-group">
+                      <label>Teléfono / WhatsApp</label>
+                      <input id="reg-telefono" class="form-control" placeholder="Ej. +58 412-555-9988" />
+                    </div>
+                    <div class="form-group">
+                      <label>Contacto adicional</label>
+                      <input id="reg-contacto-extra" class="form-control" placeholder="Ej. Disponible tardes" />
                     </div>
                     <div class="form-group">
                       <label>Tope máximo de compra/aporte (USD) *</label>
@@ -1747,9 +2055,10 @@
             </div>
 
             <div class="card">
-              <h3 class="card-title">Sesión Activa y Ajuste de Tope</h3>
+              <h3 class="card-title">Sesión Activa, Contacto y Ajuste de Tope</h3>
               <p class="desc">
                 Usuario: <strong>${u.nombre}</strong> (${u.email}) · Rol: <strong>${u.rol}</strong><br/>
+                Cédula: <strong>${u.cedula || "—"}</strong> · Teléfono: <strong>${u.telefono || "—"}</strong> · Extra: <strong>${u.contactoExtra || "—"}</strong><br/>
                 Gasto acumulado: <strong>$${u.gastoAcumulado.toFixed(2)}</strong> / Tope actual: <strong>$${u.tope.toFixed(2)}</strong>
               </p>
               <div class="btn-group">
@@ -1757,7 +2066,7 @@
                 <button class="btn btn-outline-primary" onclick="controlador.actualizarTopeUsuario(document.getElementById('ajuste-tope').value)">Actualizar Tope</button>
               </div>
               <div class="subtitle" style="margin-top:10px;">
-                Cuentas demo disponibles: <code>valeria@saludsolidaria.org</code> (clave: <code>1234</code>) o <code>mateo@saludsolidaria.org</code> (clave: <code>abcd</code>).
+                Cuentas demo: <code>valeria@saludsolidaria.org</code> (clave: <code>1234</code>) o <code>mateo@saludsolidaria.org</code> (clave: <code>abcd</code>).
               </div>
             </div>
 
